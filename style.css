@@ -1171,3 +1171,7 @@ footer a:hover { color: var(--paper); }
   .cs-intro, .cs-steps { grid-template-columns: 1fr; gap: 32px; }
   .cs-eyebrow { flex-direction: column; }
 }
+
+/* Supporting tools under a main one (About · Tools) */
+.about-info dd .sub { display: block; margin: 2px 0 6px; padding-left: 14px; border-left: 1px solid var(--border); font-size: .82em; color: color-mix(in oklab, var(--paper) 60%, transparent); }
+.about-info dd .sub i { font-style: normal; color: var(--muted); margin-left: 6px; }
