@@ -1,0 +1,17 @@
+# GitHub Pages: these working files stay in the repo but are not published on the site.
+exclude:
+  - PROMPT.md
+  - CONTENT.md
+  - DEPLOY.md
+  - README.md
+  - Showreel.html
+  - app.jsx
+  - tweaks-panel.jsx
+  - thumbnails.css
+  - astro.config.mjs
+  - package.json
+  - package-lock.json
+  - lighthouserc.json
+  - src
+  - screenshots
+  - my_materials/README.md
