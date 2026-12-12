@@ -13,7 +13,7 @@
     const seen = new IntersectionObserver((es) => es.forEach((e) => {
       if (e.isIntersecting) { gc(`reach-${e.target.id}`, `Scrolled to ${e.target.id}`); seen.unobserve(e.target); }
     }), { threshold: 0.25 });
-    ['work', 'clients', 'info', 'contact'].forEach((id) => { const el = d.getElementById(id); if (el) seen.observe(el); });
+    ['work', 'lab', 'clients', 'info', 'contact'].forEach((id) => { const el = d.getElementById(id); if (el) seen.observe(el); });
   }
 
   /* ── Videos: load only what is near the screen ───────────────────── */
@@ -78,7 +78,7 @@
 
     const groups = '.section-head, .about-lead, .contact-title, .hero-foot, .reel-wrap, .about-cols, .about-info, .contact-grid';
     d.querySelectorAll(groups).forEach((el) => el.classList.add('rv'));
-    d.querySelectorAll('.project, .clients-list .cell').forEach((el) => el.classList.add('rv', 'rv-item'));
+    d.querySelectorAll('.project, .clients-list .cell, .lab-item').forEach((el) => el.classList.add('rv', 'rv-item'));
 
     const rio = new IntersectionObserver((es) => {
       es.filter((e) => e.isIntersecting)
@@ -109,7 +109,7 @@
       raf = (Math.abs(mx - x) + Math.abs(my - y) + Math.abs(mx - px) + Math.abs(my - py) > 0.3) ? requestAnimationFrame(tick) : 0;
     };
     addEventListener('pointermove', (e) => { mx = e.clientX; my = e.clientY; if (!raf) raf = requestAnimationFrame(tick); }, { passive: true });
-    d.querySelectorAll('.project .thumb').forEach((t) => {
+    d.querySelectorAll('.project .thumb, .lab-film .thumb').forEach((t) => {
       const rt = t.querySelector('.thumb-runtime');
       t.addEventListener('mouseenter', (e) => { x = mx = e.clientX; y = my = e.clientY; disc.querySelector('b').textContent = rt ? rt.textContent : ''; disc.classList.add('on'); });
       t.addEventListener('mouseleave', () => disc.classList.remove('on'));
