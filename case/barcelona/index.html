@@ -39,8 +39,23 @@
     <dl class="cs-facts rv"><div><dt>Format</dt><dd>1:1 and native 9:16 · 52 s</dd></div><div><dt>Type</dt><dd>Data explainer · English on screen</dd></div><div><dt>Built with</dt><dd>Code, open data, procedural sound</dd></div><div><dt>AI</dt><dd>None used</dd></div></dl>
   </div>
 
+  <section class="cs-section cs-try">
+    <div class="section-head rv"><div class="label"><span class="num">01</span>Try it</div><span></span><p class="lede">Knock on doors in Dreta de l'Eixample.</p></div>
+    <div class="bcn-try rv" id="bcn-try">
+      <div class="bcn-stage">
+        <canvas aria-label="29,001 homes in Dreta de l'Eixample drawn as dots on the Cerdà grid. Tap a dot to see if it is someone's main home."></canvas>
+        <div class="bcn-key" aria-hidden="true"><span><i class="w"></i>someone's main home</span><span><i class="d"></i>no one's main home</span></div>
+      </div>
+      <div class="bcn-bar">
+        <p class="bcn-tally" aria-live="polite"></p>
+        <div class="bcn-btns"><button type="button" class="bcn-show">Show all 10,034</button><button type="button" class="bcn-reset">Reset</button></div>
+      </div>
+      <p class="cs-caption">1 dot = 1 home. 29,001 homes, 18,967 of them a habitual residence (Ajuntament de Barcelona, cadastre × padró, 2024 data). The count is exact; the dots are placed by share, not by address.</p>
+    </div>
+  </section>
+
   <section class="cs-section">
-    <div class="section-head rv"><div class="label"><span class="num">01</span>Process</div><span></span><p class="lede">From one approved frame to the finished film.</p></div>
+    <div class="section-head rv"><div class="label"><span class="num">02</span>Process</div><span></span><p class="lede">From one approved frame to the finished film.</p></div>
     <div class="cs-steps">
       <figure class="cs-step rv">
         <figcaption><span class="num">01</span>Key frame</figcaption>
@@ -61,12 +76,12 @@
   </section>
 
   <section class="cs-section">
-    <div class="section-head rv"><div class="label"><span class="num">02</span>Craft</div><span></span><p class="lede">The choice that a template would not make.</p></div>
+    <div class="section-head rv"><div class="label"><span class="num">03</span>Craft</div><span></span><p class="lede">The choice that a template would not make.</p></div>
     <p class="cs-craft rv">Every frame is drawn from code on Cerdà's real 1859 geometry: 113.3 m blocks, 20 m streets, cut corners. The march is scored with synthesised house keys, no samples.</p>
   </section>
 
   <section class="cs-section">
-    <div class="section-head rv"><div class="label"><span class="num">03</span>Sources</div><span></span><p class="lede">Every number on screen, checked against its primary source.</p></div>
+    <div class="section-head rv"><div class="label"><span class="num">04</span>Sources</div><span></span><p class="lede">Every number on screen, checked against its primary source.</p></div>
     <ul class="cs-sources rv"><li>Tourist flats: 4,886 in the Eixample of 10,632 citywide (46 %); 1,799 in Dreta de l'Eixample. Ajuntament de Barcelona, Portal de Dades, census at 31 Dec 2025.</li><li>1 home in 3 in Dreta de l'Eixample is no one's main home: 18,967 of 29,001 dwellings are a habitual residence. Ajuntament report (cadastre × padró, 2024 data), via Ara, 26 Jan 2026.</li><li>Average rent for a new contract: €1,161/month, Q4 2025. INCASÒL rental deposits, via Catalan News.</li><li>3 in 10 renters' moves in Barcelona are forced. IDRA, “Viure de lloguer”, Dec 2024.</li></ul>
   </section>
 
@@ -89,5 +104,8 @@
     const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .12 });
     document.querySelectorAll('.rv').forEach((el) => io.observe(el)); })();
 </script>
+<!-- Visit counter: GoatCounter, no cookies, no personal data -->
+<script data-goatcounter="https://panlamb.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script src="interactive.js" defer></script>
 </body>
 </html>

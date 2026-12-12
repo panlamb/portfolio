@@ -6,6 +6,16 @@
   if (!reduce) root.classList.add('anim');
   if (fine) root.classList.add('fine');
 
+  /* ── Cookie-free stats (GoatCounter events): what gets played, finished, reached ── */
+  const gc = (path, title) => { try { if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path, title: title || path, event: true }); } catch (e) {} };
+  const slug = (src) => (src || '').split('/').pop().replace(/\.mp4$/, '').replace(/[^a-z0-9]+/gi, '-').toLowerCase();
+  if ('IntersectionObserver' in window) {
+    const seen = new IntersectionObserver((es) => es.forEach((e) => {
+      if (e.isIntersecting) { gc(`reach-${e.target.id}`, `Scrolled to ${e.target.id}`); seen.unobserve(e.target); }
+    }), { threshold: 0.25 });
+    ['work', 'clients', 'info', 'contact'].forEach((id) => { const el = d.getElementById(id); if (el) seen.observe(el); });
+  }
+
   /* ── Videos: load only what is near the screen ───────────────────── */
   const load = (v) => { if (!v.src) v.src = v.dataset.src; };
   const play = (v) => { load(v); const p = v.play(); if (p) p.catch(() => {}); };
@@ -117,6 +127,7 @@
   let filter = 'all';
   d.querySelectorAll('.filters button').forEach((btn) => btn.addEventListener('click', () => {
     const f = filter = btn.dataset.f;
+    gc(`filter-${f}`, `Filter: ${f}`);
     d.querySelectorAll('.filters button').forEach((b) => { b.classList.toggle('on', b === btn); b.setAttribute('aria-pressed', b === btn); });
     const before = new Map(cards.filter((c) => !c.hidden).map((c) => [c, c.getBoundingClientRect()]));
     cards.forEach((c) => { c.hidden = !(f === 'all' || (c.dataset.cat || '').split(' ').includes(f)); c.classList.add('in'); });
@@ -155,7 +166,8 @@
     player.querySelector('.p-tags').textContent = it.tags;
     const vis = items.filter(shown);
     player.querySelector('.p-count').textContent = `${String(vis.indexOf(it) + 1).padStart(2, '0')} / ${String(vis.length).padStart(2, '0')}`;
-    pv.src = it.src; pv.muted = false;
+    pv.src = it.src; pv.muted = false; pv.dataset.half = '';
+    gc(`play-${slug(it.src)}`, `Play: ${it.title}`);
     const p = pv.play(); if (p) p.catch(() => {});
   };
   const open = (k) => {
@@ -185,6 +197,10 @@
     if (lastFocus) lastFocus.focus({ preventScroll: true });
   };
   const shown = (it) => (filter === 'all' || it.a.closest('.project')) && !it.a.closest('.project[hidden]');
+  pv.addEventListener('timeupdate', () => {
+    if (!pv.dataset.half && pv.duration && pv.currentTime / pv.duration > 0.5) { pv.dataset.half = '1'; gc(`half-${slug(pv.src)}`, `Watched half: ${items[cur].title}`); }
+  });
+  pv.addEventListener('ended', () => gc(`complete-${slug(pv.src)}`, `Watched to the end: ${items[cur].title}`));
   const step = (n) => {
     const vis = items.map((it, k) => k).filter((k) => shown(items[k]));
     const at = Math.max(0, vis.indexOf(cur));
