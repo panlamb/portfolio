@@ -1,0 +1,18 @@
+# Lighthouse check on every pull request and push to main: speed, accessibility, best practices, SEO.
+# It reports scores and warnings on the pull request; only an SEO score under 90 fails the check.
+name: Lighthouse
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  lighthouse:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: treosh/lighthouse-ci-action@v12
+        with:
+          configPath: ./lighthouserc.json
+          uploadArtifacts: true
