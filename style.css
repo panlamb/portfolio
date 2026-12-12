@@ -1239,3 +1239,27 @@ footer a:hover { color: var(--paper); }
 @media (max-width: 900px) { .lab-item { grid-template-columns: 1fr; } }
 @media (max-width: 600px) { .lab-steps { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 .lab-item + .lab-item { margin-top: clamp(56px, 8vw, 110px); padding-top: clamp(40px, 6vw, 80px); border-top: 1px solid var(--border); }
+
+/* Lab: zoomable stages + carousel lightbox */
+.lab-zoom { display: block; width: 100%; padding: 0; cursor: zoom-in; border-radius: 4px; }
+.lab-zoom:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.lbx-open, .lbx-open body { overflow: hidden; }
+.lbx { position: fixed; inset: 0; z-index: 200; background: #05070b; opacity: 0; transition: opacity .3s var(--ease); }
+.lbx.show { opacity: 1; }
+.lbx-top { position: absolute; top: 0; left: 0; right: 0; z-index: 20; display: flex; align-items: center; gap: 24px; padding: 20px clamp(20px, 3vw, 40px); font: 500 11px/1 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+.lbx-title { color: var(--paper); }
+.lbx-count { flex: 1; }
+.lbx-close { color: var(--paper); font: inherit; letter-spacing: inherit; padding: 8px 0; }
+.lbx-close:hover { color: var(--accent); }
+.lbx-view { position: absolute; inset: 0; overflow: hidden; cursor: grab; touch-action: pan-y pinch-zoom; user-select: none; }
+.lbx.dragging .lbx-view { cursor: grabbing; }
+.lbx-slide { position: absolute; left: 50%; top: 50%; margin: 0; will-change: transform; }
+.lbx-slide img { display: block; width: 100%; max-height: 74vh; object-fit: contain; border-radius: 6px; border: 1px solid var(--border); background: #0b0e15; pointer-events: none; }
+.lbx-slide figcaption { margin-top: 14px; font: 400 12px/1.3 var(--mono); letter-spacing: .06em; color: var(--muted); text-align: center; }
+.lbx-arrow { position: absolute; top: 50%; z-index: 20; width: 52px; height: 52px; margin-top: -26px; border-radius: 50%; border: 1px solid var(--border); color: var(--paper); background: rgba(6, 8, 13, .7); font: 400 18px/1 var(--mono); transition: border-color .25s, color .25s; }
+.lbx-arrow:hover { border-color: var(--accent); color: var(--accent); }
+.lbx-arrow.prev { left: clamp(12px, 2vw, 32px); }
+.lbx-arrow.next { right: clamp(12px, 2vw, 32px); }
+.lbx-hint { position: absolute; bottom: 18px; left: 0; right: 0; z-index: 20; text-align: center; font: 400 10px/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); pointer-events: none; }
+@media (max-width: 600px) { .lbx-arrow { display: none; } .lbx-top { gap: 14px; } .lbx-count i { display: none; } }
+.lbx-count i { font-style: normal; }
