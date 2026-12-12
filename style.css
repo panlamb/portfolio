@@ -1238,3 +1238,4 @@ footer a:hover { color: var(--paper); }
 .lab-steps .pick span { color: var(--accent); }
 @media (max-width: 900px) { .lab-item { grid-template-columns: 1fr; } }
 @media (max-width: 600px) { .lab-steps { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.lab-item + .lab-item { margin-top: clamp(56px, 8vw, 110px); padding-top: clamp(40px, 6vw, 80px); border-top: 1px solid var(--border); }
