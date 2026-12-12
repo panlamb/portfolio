@@ -116,3 +116,20 @@ Open Claude Code in this repo and paste the prompt from `PROMPT.md`. Claude Code
 3. Compile a `CONTENT.md` draft showing everything it extracted
 4. **Stop and wait for you to review** before writing any code
 5. After you approve, build the site with your real content wired in
+
+## Web versions for the site (added Dec 2026)
+
+The page plays light copies, not the masters. The masters in `videos/` stay as the click-through links.
+For every new video, make both files (spaces in the name become `_`):
+
+```bash
+f="videos/12_New piece.mp4"; s=$(basename "$f" .mp4 | tr ' ' '_')
+ffmpeg -i "$f" -an -vf "scale='if(gt(iw,ih),-2,min(720,iw))':'if(gt(iw,ih),min(720,ih),-2)',format=yuv420p" \
+  -c:v libx264 -preset slow -crf 26 -maxrate 3M -bufsize 6M -movflags +faststart "videos/web/$s.mp4"
+ffmpeg -ss 1 -i "videos/web/$s.mp4" -frames:v 1 -q:v 4 "posters/$s.jpg"
+```
+
+Then in `index.html`:
+`<video muted loop playsinline preload="none" poster="my_materials/posters/$s.jpg" data-src="my_materials/videos/web/$s.mp4"></video>`
+
+Export masters as H.264 (not HEVC/H.265, which most Android phones won't play) with "fast start" on.
