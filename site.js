@@ -17,6 +17,13 @@
   }
 
   /* ── Videos: load only what is near the screen ───────────────────── */
+  // Card posters load as they come near the screen, so the first paint is not held up by every thumbnail.
+  const posters = [...d.querySelectorAll('video[data-poster]')];
+  const setPoster = (v) => { v.poster = v.dataset.poster; v.removeAttribute('data-poster'); };
+  if ('IntersectionObserver' in window) {
+    const po = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { setPoster(e.target); po.unobserve(e.target); } }), { rootMargin: '800px 0px' });
+    posters.forEach((v) => po.observe(v));
+  } else posters.forEach(setPoster);
   const load = (v) => { if (!v.src) v.src = v.dataset.src; };
   const play = (v) => { load(v); const p = v.play(); if (p) p.catch(() => {}); };
   const vids = [...d.querySelectorAll('video[data-src]')];
@@ -91,9 +98,8 @@
     d.querySelectorAll('.rv').forEach((el) => rio.observe(el));
 
     const hero = d.querySelector('.hero');
-    const go = () => requestAnimationFrame(() => hero.classList.add('in'));
-    (d.fonts && d.fonts.ready ? d.fonts.ready : Promise.resolve()).then(go);
-    setTimeout(go, 1200);
+    // Start the hero at once (it no longer waits for the web fonts): the title is the largest paint on the page.
+    requestAnimationFrame(() => requestAnimationFrame(() => hero.classList.add('in')));
   }
 
   /* ── Cursor followers (desktop) ──────────────────────────────────── */
