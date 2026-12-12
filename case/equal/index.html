@@ -39,8 +39,29 @@
     <dl class="cs-facts rv"><div><dt>Format</dt><dd>1:1 and native 9:16 · 30 s</dd></div><div><dt>Type</dt><dd>Data explainer · English on screen</dd></div><div><dt>Built with</dt><dd>Code, three.js 3D, procedural sound</dd></div><div><dt>AI</dt><dd>None used</dd></div></dl>
   </div>
 
+  <section class="cs-section cs-try">
+    <div class="section-head rv"><div class="label"><span class="num">01</span>Try it</div><span></span><p class="lede">Drag the lower bar to make it equal.</p></div>
+    <div class="eq-try rv" id="eq-try">
+      <div class="eq-sheet">
+        <div class="eq-tag">BLACK FRIDAY DEAL · EQUAL PAY</div>
+        <div class="eq-row"><span class="eq-dim">men</span><div class="eq-bar men"><div class="fill" style="width:100%"></div></div></div>
+        <div class="eq-row"><span class="eq-dim">women</span>
+          <div class="eq-bar women"><div class="fill"></div><i class="eq-crack" aria-hidden="true"></i>
+            <button class="eq-handle" type="button" role="slider" aria-label="Women's bar length" aria-valuemin="0" aria-valuemax="1" aria-valuenow="0.42"></button>
+          </div>
+        </div>
+        <div class="eq-foot">
+          <span class="eq-read">women = <b>0.42</b> × men</span>
+          <span class="eq-price">€1.00 → <b>€0.42</b> / hour</span>
+        </div>
+        <p class="eq-note" hidden>It breaks at <b>0.889</b>. In the EU, women earn <b>11.1%</b> less per hour than men: on an 8-hour day, about <b>53 minutes</b> unpaid. Equal pay has been the law since 1957. <button type="button" class="eq-reset">Try again</button></p>
+      </div>
+      <p class="cs-caption">EU unadjusted gender pay gap, 2024, provisional (Eurostat). An average across all jobs, not “the same job paid less”.</p>
+    </div>
+  </section>
+
   <section class="cs-section">
-    <div class="section-head rv"><div class="label"><span class="num">01</span>Process</div><span></span><p class="lede">From one approved frame to the finished film.</p></div>
+    <div class="section-head rv"><div class="label"><span class="num">02</span>Process</div><span></span><p class="lede">From one approved frame to the finished film.</p></div>
     <div class="cs-steps">
       <figure class="cs-step rv">
         <figcaption><span class="num">01</span>Key frame</figcaption>
@@ -61,12 +82,12 @@
   </section>
 
   <section class="cs-section">
-    <div class="section-head rv"><div class="label"><span class="num">02</span>Craft</div><span></span><p class="lede">The choice that a template would not make.</p></div>
+    <div class="section-head rv"><div class="label"><span class="num">03</span>Craft</div><span></span><p class="lede">The choice that a template would not make.</p></div>
     <p class="cs-craft rv">Two steel bars on a technical drawing. The drawing says both are 1.00. The lower one snaps at exactly 88.9%, and when the piece is pushed back, the crack stays.</p>
   </section>
 
   <section class="cs-section">
-    <div class="section-head rv"><div class="label"><span class="num">03</span>Sources</div><span></span><p class="lede">Every number on screen, checked against its primary source.</p></div>
+    <div class="section-head rv"><div class="label"><span class="num">04</span>Sources</div><span></span><p class="lede">Every number on screen, checked against its primary source.</p></div>
     <ul class="cs-sources rv"><li>EU unadjusted gender pay gap 11.1% (2024, provisional): difference in average gross hourly earnings of women and men, firms with 10+ employees. Eurostat, Gender pay gap statistics.</li><li>It is an average across all jobs, not “the same job paid less”.</li><li>Equal pay for men and women: Treaty of Rome (1957), Art. 119; today Art. 157 TFEU.</li></ul>
   </section>
 
@@ -89,5 +110,8 @@
     const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .12 });
     document.querySelectorAll('.rv').forEach((el) => io.observe(el)); })();
 </script>
+<!-- Visit counter: GoatCounter, no cookies, no personal data -->
+<script data-goatcounter="https://panlamb.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script src="interactive.js" defer></script>
 </body>
 </html>
