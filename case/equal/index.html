@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Equal, −11% — Case study · Panos Lambrakis</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A Black Friday deal nobody asked for. Self-initiated data explainer by Panos Lambrakis.">
+<meta property="og:title" content="Equal, −11% — Case study">
+<meta property="og:image" content="https://panlamb.github.io/portfolio/my_materials/posters/13_Equal.jpg">
+<link href="https://fonts.googleapis.com/css2?family=Varela+Round&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body class="case">
+
+<header class="topnav">
+  <div class="container inner">
+    <a class="brand" href="../../" aria-label="Back to the portfolio">
+      <span class="brand-mark"></span>
+      <span><b>Panos Lambrakis</b><em>Motion Studio</em></span>
+    </a>
+    <nav class="cs-nav">
+      <a href="../../#work">← Index</a>
+      <a href="../../#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main class="container cs">
+  <div class="cs-eyebrow"><span>Case study</span><span>Personal · self-initiated · 2026</span></div>
+  <h1 class="cs-title">Equal, −11%</h1>
+  <p class="cs-sub">A Black Friday deal nobody asked for</p>
+
+  <div class="cs-video rv">
+    <video controls playsinline preload="metadata" poster="../../my_materials/posters/13_Equal.jpg" src="../../my_materials/videos/13_Equal.mp4"></video>
+  </div>
+
+  <div class="cs-intro">
+    <p class="cs-lede rv">Black Friday deal: equal pay, 11% off. For women. All year. In the EU, women earn 11% less per hour than men. Equal pay has been the law since 1957. The gap is still here.</p>
+    <dl class="cs-facts rv"><div><dt>Format</dt><dd>1:1 and native 9:16 · 30 s</dd></div><div><dt>Type</dt><dd>Data explainer · English on screen</dd></div><div><dt>Built with</dt><dd>Code, three.js 3D, procedural sound</dd></div><div><dt>AI</dt><dd>None used</dd></div></dl>
+  </div>
+
+  <section class="cs-section">
+    <div class="section-head rv"><div class="label"><span class="num">01</span>Process</div><span></span><p class="lede">From one approved frame to the finished film.</p></div>
+    <div class="cs-steps">
+      <figure class="cs-step rv">
+        <figcaption><span class="num">01</span>Key frame</figcaption>
+        <img src="../../my_materials/case/equal-key-frame.jpg" alt="Key frame: two steel bars on drafting film, labelled men 1.00 and women 1.00" loading="lazy">
+        <p>The idea in one still: a technical drawing that claims both bars are equal.</p>
+      </figure>
+      <figure class="cs-step rv">
+        <figcaption><span class="num">02</span>Storyboard</figcaption>
+        <img src="../../my_materials/case/equal-storyboard.jpg" alt="Storyboard panels for the Equal film" loading="lazy">
+        <p>The snap shown three times; the lamp turns cold and the music stops.</p>
+      </figure>
+      <figure class="cs-step rv">
+        <figcaption><span class="num">03</span>Final</figcaption>
+        <img src="../../my_materials/case/equal-frames.jpg" alt="Eight frames from the finished film" loading="lazy">
+        <p>Eight frames from the finished 1:1 cut.</p>
+      </figure>
+    </div>
+  </section>
+
+  <section class="cs-section">
+    <div class="section-head rv"><div class="label"><span class="num">02</span>Craft</div><span></span><p class="lede">The choice that a template would not make.</p></div>
+    <p class="cs-craft rv">Two steel bars on a technical drawing. The drawing says both are 1.00. The lower one snaps at exactly 88.9%, and when the piece is pushed back, the crack stays.</p>
+  </section>
+
+  <section class="cs-section">
+    <div class="section-head rv"><div class="label"><span class="num">03</span>Sources</div><span></span><p class="lede">Every number on screen, checked against its primary source.</p></div>
+    <ul class="cs-sources rv"><li>EU unadjusted gender pay gap 11.1% (2024, provisional): difference in average gross hourly earnings of women and men, firms with 10+ employees. Eurostat, Gender pay gap statistics.</li><li>It is an average across all jobs, not “the same job paid less”.</li><li>Equal pay for men and women: Treaty of Rome (1957), Art. 119; today Art. 157 TFEU.</li></ul>
+  </section>
+
+  <div class="cs-end rv">
+    <p>Newsrooms, NGOs, universities: I make data-driven explainers like this one. <a href="mailto:panos.lambrakis@gmail.com">Let's talk ↗</a></p>
+    <a class="cs-next" href="../barcelona/"><span>Next case study</span>Cerdà, 04:12 →</a>
+  </div>
+</main>
+
+<footer>
+  <div class="container inner">
+    <span>© 2026 Panos Lambrakis</span>
+    <span class="center"><a href="../../">panlamb.github.io/portfolio</a></span>
+    <span class="right"><a href="#">↑ Back to top</a></span>
+  </div>
+</footer>
+<script>
+  (() => { if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    document.documentElement.classList.add('anim');
+    const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .12 });
+    document.querySelectorAll('.rv').forEach((el) => io.observe(el)); })();
+</script>
+</body>
+</html>

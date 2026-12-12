@@ -111,6 +111,24 @@
     });
   }
 
+
+  /* ── Filters: reflow cards with a FLIP move ──────────────────────── */
+  const cards = [...d.querySelectorAll('.grid .project')];
+  let filter = 'all';
+  d.querySelectorAll('.filters button').forEach((btn) => btn.addEventListener('click', () => {
+    const f = filter = btn.dataset.f;
+    d.querySelectorAll('.filters button').forEach((b) => { b.classList.toggle('on', b === btn); b.setAttribute('aria-pressed', b === btn); });
+    const before = new Map(cards.filter((c) => !c.hidden).map((c) => [c, c.getBoundingClientRect()]));
+    cards.forEach((c) => { c.hidden = !(f === 'all' || (c.dataset.cat || '').split(' ').includes(f)); c.classList.add('in'); });
+    if (reduce) return;
+    cards.filter((c) => !c.hidden).forEach((c, k) => {
+      const a = before.get(c), b = c.getBoundingClientRect();
+      const kf = a ? [{ transform: `translate(${a.left - b.left}px, ${a.top - b.top}px)` }, { transform: 'none' }]
+                   : [{ opacity: 0, transform: 'translateY(24px)' }, { opacity: 1, transform: 'none' }];
+      c.animate(kf, { duration: 700, delay: a ? 0 : 120 + k * 50, easing: 'cubic-bezier(.2,.7,.2,1)', fill: 'backwards' });
+    });
+  }));
+
   /* ── Player ──────────────────────────────────────────────────────── */
   const player = d.getElementById('player');
   const pv = player.querySelector('.p-video'), stage = player.querySelector('.player-stage');
@@ -135,7 +153,8 @@
     player.querySelector('.p-num').textContent = it.num;
     player.querySelector('.p-title').textContent = it.title;
     player.querySelector('.p-tags').textContent = it.tags;
-    player.querySelector('.p-count').textContent = `${String(k + 1).padStart(2, '0')} / ${String(items.length).padStart(2, '0')}`;
+    const vis = items.filter(shown);
+    player.querySelector('.p-count').textContent = `${String(vis.indexOf(it) + 1).padStart(2, '0')} / ${String(vis.length).padStart(2, '0')}`;
     pv.src = it.src; pv.muted = false;
     const p = pv.play(); if (p) p.catch(() => {});
   };
@@ -165,8 +184,11 @@
     pushed = false;
     if (lastFocus) lastFocus.focus({ preventScroll: true });
   };
+  const shown = (it) => (filter === 'all' || it.a.closest('.project')) && !it.a.closest('.project[hidden]');
   const step = (n) => {
-    const k = (cur + n + items.length) % items.length;
+    const vis = items.map((it, k) => k).filter((k) => shown(items[k]));
+    const at = Math.max(0, vis.indexOf(cur));
+    const k = vis[(at + n + vis.length) % vis.length];
     stage.classList.add('swap');
     setTimeout(() => { fill(k); stage.classList.remove('swap'); }, reduce ? 0 : 180);
   };
