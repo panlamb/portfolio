@@ -195,6 +195,7 @@ a:focus-visible, button:focus-visible {
   letter-spacing: var(--display-tighten);
   color: var(--paper);
   max-width: 14ch;
+  text-wrap: balance;
 }
 .hero-title em {
   font-style: var(--display-italic);
@@ -923,8 +924,25 @@ footer a:hover { color: var(--paper); }
   .about-grid, .about-cols, .about-info, .contact-foot, .contact-grid { grid-template-columns: 1fr; gap: 24px; }
   .hero-foot { grid-template-columns: 1fr; }
   .reel-overlay .center { gap: 12px; flex-direction: column; }
-  .hero-title { font-size: clamp(40px, 15vw, 64px); }
+  .hero-title { font-size: clamp(36px, 12.5vw, 64px); }
   .reel { aspect-ratio: 16 / 9; }
+
+  /* Mobile fixes: no horizontal scroll, uncluttered header */
+  :root { --gutter: 20px; }
+  .brand em, .nav-meta > span:not(.clock) { display: none; }
+  .nav-meta { gap: 12px; }
+  .topnav .inner { gap: 16px; }
+  .mobile-menu { top: 97px; }
+  .contact-title { font-size: clamp(28px, 8.5vw, 44px); }
+  .contact-grid { margin-top: 48px; }
+  .contact-grid > *, .contact-foot > * { min-width: 0; }
+  .contact-email { font-size: clamp(20px, 6vw, 28px); gap: 12px; overflow-wrap: anywhere; }
+  .contact-socials { justify-self: start; flex-wrap: wrap; gap: 20px; }
+  .hero-foot > * { min-width: 0; }
+  .hero-stats { gap: 24px; flex-wrap: wrap; }
+  .section-head { grid-template-columns: 1fr; gap: 16px; }
+  .section-head > span:empty { display: none; }
+  .section-head .lede { justify-self: start; }
 }
 
 
