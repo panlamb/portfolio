@@ -4,7 +4,7 @@
   --surface: #10141c;
   --border: #1d2330;
   --paper: #ECE7DD;
-  --muted: #6C7080;
+  --muted: #7B8090;
   --accent: #D9B97A;
 
   --display: 'Varela Round', ui-sans-serif, -apple-system, sans-serif;
@@ -1274,3 +1274,9 @@ footer a:hover { color: var(--paper); }
 @media (prefers-reduced-motion: reduce) { ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; } }
 @keyframes vt-out { to { opacity: 0; } }
 @keyframes vt-in { from { opacity: 0; } }
+
+/* Clients: the playable names are real buttons inside the list items */
+.clients-list .cell-btn { flex: 1; display: flex; align-items: center; gap: 18px; padding: 0; text-align: left; font: inherit; color: inherit; letter-spacing: inherit; }
+.clients-list .cell-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 6px; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.anim .hero-title.split .wi { transition-duration: .7s; transition-delay: calc(var(--i, 0) * 30ms); }
