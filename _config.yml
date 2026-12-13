@@ -4,6 +4,7 @@ exclude:
   - CONTENT.md
   - DEPLOY.md
   - README.md
+  - CLAUDE.md
   - Showreel.html
   - app.jsx
   - tweaks-panel.jsx
