@@ -208,8 +208,34 @@
         </div>
       </li>
 
-      <li class="tool is-soon" id="text-stagger-splitter">
+      <li class="tool has-video" id="precompkit">
         <span class="n">05</span>
+        <video class="vid" src="videos/precompkit.mp4" poster="videos/precompkit.jpg"
+               autoplay muted loop playsinline controls preload="metadata"
+               aria-label="PrecompKit in 16 seconds: precomposing by hand loses the moon's parent and it jumps; PrecompKit finds safe groups, makes them, and the picture stays the same"></video>
+        <div>
+          <h3>PrecompKit<span class="app">After Effects</span><span class="new">New release · v2.3</span></h3>
+          <p>A heavy comp, and precomposing by hand breaks something: a parent left outside, a matte split from its layer,
+             an expression that now reads the wrong layer. PrecompKit finds the groups that can go into a precomp safely,
+             tells you why the others can't, and makes them without changing the picture.</p>
+          <div class="meta">v2.3 · After Effects panel (2024+) · tested in After Effects, ExtendScript runs on Windows and macOS</div>
+          <div class="changes-title">What it does</div>
+          <ul class="changes">
+            <li><b>Auto Group:</b> Find suggests groups (your selection, Illustrator groups, parent + children, same name, same timing, label colour, close together). Find changes nothing.</li>
+            <li><b>Refuses with a reason:</b> locked, adjustment, cameras, expressions that would read another layer inside a precomp… each written out. Optional: bake those expressions to keyframes first.</li>
+            <li><b>Nothing moves:</b> parents, children and track mattes stay together; blending modes keep working, all-3D groups keep the comp's camera; optional crop to the content with a margin.</li>
+            <li><b>Precompose tab:</b> the selected layers as one precomp. Every Make is one Undo; Find works in short steps, so After Effects stays responsive on large comps.</li>
+          </ul>
+        </div>
+        <div class="actions">
+          <a class="btn" href="downloads/PrecompKit_v2.3.zip" download data-goatcounter-click="download-precompkit" data-goatcounter-title="Download PrecompKit v2.3">Download .zip</a>
+          <a class="btn ghost" href="guides/PrecompKit_GUIDE.txt" data-goatcounter-click="guide-precompkit" data-goatcounter-title="Guide PrecompKit">Read the guide</a>
+          <a class="btn ghost" href="https://github.com/panlamb/ae-scriptui-utilities/blob/main/PrecompKit.jsx" target="_blank" rel="noopener" data-goatcounter-click="source-precompkit" data-goatcounter-title="Source PrecompKit.jsx on GitHub">Source on GitHub ↗</a>
+        </div>
+      </li>
+
+      <li class="tool is-soon" id="text-stagger-splitter">
+        <span class="n">06</span>
         <div>
           <h3>Text_StaggerSplitter<span class="app">After Effects</span></h3>
           <p>One headline in, every word or letter out on its own layer, right where it was, already ready to move.</p>
@@ -218,7 +244,7 @@
       </li>
 
       <li class="tool is-soon" id="reverse-layer-order">
-        <span class="n">06</span>
+        <span class="n">07</span>
         <div>
           <h3>ReverseLayerOrder<span class="app">After Effects</span></h3>
           <p>Your stagger runs the wrong way. Small fix, one click, and you'll use it every week.</p>
@@ -227,7 +253,7 @@
       </li>
 
       <li class="tool is-soon" id="smart-precompose">
-        <span class="n">07</span>
+        <span class="n">08</span>
         <div>
           <h3>SmartPrecompose<span class="app">After Effects</span></h3>
           <p>Precompose without the comp-sized box, the lost anchor and the jump on screen. What it should have done all along.</p>
@@ -236,7 +262,7 @@
       </li>
 
       <li class="tool is-soon" id="social-formats-pro">
-        <span class="n">08</span>
+        <span class="n">09</span>
         <div>
           <h3>SocialFormatsPro<span class="app">After Effects</span></h3>
           <p>One 16:9 master. Every social format out of it, with the logo and the legal line where the platforms won't cover them.</p>
@@ -245,7 +271,7 @@
       </li>
 
       <li class="tool is-soon" id="stopmotionify">
-        <span class="n">09</span>
+        <span class="n">10</span>
         <div>
           <h3>StopMotionify<span class="app">After Effects</span></h3>
           <p>Make clean keyframes feel handmade: the stutter and wobble of stop-motion, tuned live, without touching your own expressions.</p>
