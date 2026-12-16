@@ -6,7 +6,8 @@
         "http://localhost/index.html",
         "http://localhost/case/barcelona/index.html",
         "http://localhost/case/equal/index.html",
-        "http://localhost/tools/index.html"
+        "http://localhost/tools/index.html",
+        "http://localhost/privacy/index.html"
       ],
       "numberOfRuns": 1
     },

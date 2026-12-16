@@ -44,6 +44,24 @@
           padding: 14px 18px; margin: 0 0 28px; max-width: 100ch; }
   .bugs b { color: var(--paper); font-weight: 500; }
   .bugs a { color: var(--accent); }
+  .upd-link { font-family: var(--mono); font-size: 12px; color: var(--muted); border-bottom: 1px dotted currentColor; margin-top: 2px; }
+  .upd-link:hover, .upd-link:focus-visible { color: var(--accent); }
+  .updates { border: 1px solid var(--border); background: var(--surface); padding: 24px 26px; margin: 36px 0 0; max-width: 100ch; scroll-margin-top: 80px; }
+  .updates h3 { margin: 0; font-family: var(--display); font-weight: var(--display-weight); font-size: clamp(20px, 2vw, 26px); letter-spacing: var(--display-tighten); color: var(--paper); }
+  .updates > p { margin: 8px 0 0; color: var(--paper); opacity: .82; max-width: 62ch; line-height: 1.5; }
+  .updates form { margin-top: 18px; display: grid; gap: 14px; }
+  .updates .row { display: flex; gap: 10px; flex-wrap: wrap; }
+  .updates input[type="email"] { flex: 1 1 260px; min-width: 0; font-family: var(--mono); font-size: 14px; padding: 10px 14px; color: var(--paper);
+         background: var(--bg); border: 1px solid var(--border); border-radius: 0; }
+  .updates input[type="email"]:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+  .updates button.btn { cursor: pointer; }
+  .updates .consent { display: grid; grid-template-columns: 18px 1fr; gap: 10px; align-items: start; font-size: 14px; line-height: 1.5; color: var(--paper); opacity: .9; max-width: 72ch; }
+  .updates .consent input { width: 18px; height: 18px; margin: 2px 0 0; accent-color: var(--accent); }
+  .updates .fine { font-family: var(--mono); font-size: 12px; line-height: 1.7; color: var(--muted); max-width: 80ch; }
+  .updates .fine a, .updates .consent a { color: var(--accent); }
+  .updates .done { font-family: var(--mono); font-size: 13px; color: var(--accent); }
+  .updates .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+  @media (max-width: 720px) { .updates { padding: 20px 18px; } }
   @media (max-width: 720px) {
     .tool, .tool.has-video { grid-template-columns: 1fr; }
     .tool .vid { width: 100%; }
@@ -128,6 +146,7 @@
           <a class="btn ghost" href="guides/AI_to_AE_Prep_GUIDE.txt" data-goatcounter-click="guide-ai-to-ae-prep" data-goatcounter-title="Guide AI_to_AE_Prep">Read the guide</a>
           <a class="btn ghost" href="guides/Prep_and_Setup_WORKFLOW.txt" data-goatcounter-click="workflow-ai-to-ae-prep" data-goatcounter-title="Workflow Prep + Setup (ai-to-ae-prep)">Use with AE_Setup</a>
           <a class="btn ghost" href="https://github.com/panlamb/ae-scriptui-utilities/blob/main/AI_to_AE_Prep.jsx" target="_blank" rel="noopener" data-goatcounter-click="source-ai-to-ae-prep" data-goatcounter-title="Source AI_to_AE_Prep.jsx on GitHub">Source on GitHub ↗</a>
+          <a class="upd-link" href="#updates" data-goatcounter-click="newsletter-jump" data-goatcounter-title="Newsletter: jump from a tool row">Monthly update by email ↓</a>
         </div>
       </li>
 
@@ -155,6 +174,7 @@
           <a class="btn ghost" href="guides/AE_Setup_GUIDE.txt" data-goatcounter-click="guide-ae-setup" data-goatcounter-title="Guide AE_Setup">Read the guide</a>
           <a class="btn ghost" href="guides/Prep_and_Setup_WORKFLOW.txt" data-goatcounter-click="workflow-ae-setup" data-goatcounter-title="Workflow Prep + Setup (ae-setup)">Use with AI_to_AE_Prep</a>
           <a class="btn ghost" href="https://github.com/panlamb/ae-scriptui-utilities/blob/main/AE_Setup.jsx" target="_blank" rel="noopener" data-goatcounter-click="source-ae-setup" data-goatcounter-title="Source AE_Setup.jsx on GitHub">Source on GitHub ↗</a>
+          <a class="upd-link" href="#updates" data-goatcounter-click="newsletter-jump" data-goatcounter-title="Newsletter: jump from a tool row">Monthly update by email ↓</a>
         </div>
       </li>
 
@@ -180,6 +200,7 @@
           <a class="btn" href="downloads/ChangeText_v2.1.zip" download data-goatcounter-click="download-change-text" data-goatcounter-title="Download ChangeText v2.1">Download .zip</a>
           <a class="btn ghost" href="guides/ChangeText_GUIDE.txt" data-goatcounter-click="guide-change-text" data-goatcounter-title="Guide ChangeText">Read the guide</a>
           <a class="btn ghost" href="https://github.com/panlamb/ae-scriptui-utilities/blob/main/ChangeText.jsx" target="_blank" rel="noopener" data-goatcounter-click="source-change-text" data-goatcounter-title="Source ChangeText.jsx on GitHub">Source on GitHub ↗</a>
+          <a class="upd-link" href="#updates" data-goatcounter-click="newsletter-jump" data-goatcounter-title="Newsletter: jump from a tool row">Monthly update by email ↓</a>
         </div>
       </li>
 
@@ -205,6 +226,7 @@
           <a class="btn" href="downloads/AudioFade_v1.0.zip" download data-goatcounter-click="download-audio-fade" data-goatcounter-title="Download AudioFade v1.0">Download .zip</a>
           <a class="btn ghost" href="guides/AudioFade_GUIDE.txt" data-goatcounter-click="guide-audio-fade" data-goatcounter-title="Guide AudioFade">Read the guide</a>
           <a class="btn ghost" href="https://github.com/panlamb/ae-scriptui-utilities/blob/main/AudioFade.jsx" target="_blank" rel="noopener" data-goatcounter-click="source-audio-fade" data-goatcounter-title="Source AudioFade.jsx on GitHub">Source on GitHub ↗</a>
+          <a class="upd-link" href="#updates" data-goatcounter-click="newsletter-jump" data-goatcounter-title="Newsletter: jump from a tool row">Monthly update by email ↓</a>
         </div>
       </li>
 
@@ -231,6 +253,7 @@
           <a class="btn" href="downloads/PrecompKit_v2.3.zip" download data-goatcounter-click="download-precompkit" data-goatcounter-title="Download PrecompKit v2.3">Download .zip</a>
           <a class="btn ghost" href="guides/PrecompKit_GUIDE.txt" data-goatcounter-click="guide-precompkit" data-goatcounter-title="Guide PrecompKit">Read the guide</a>
           <a class="btn ghost" href="https://github.com/panlamb/ae-scriptui-utilities/blob/main/PrecompKit.jsx" target="_blank" rel="noopener" data-goatcounter-click="source-precompkit" data-goatcounter-title="Source PrecompKit.jsx on GitHub">Source on GitHub ↗</a>
+          <a class="upd-link" href="#updates" data-goatcounter-click="newsletter-jump" data-goatcounter-title="Newsletter: jump from a tool row">Monthly update by email ↓</a>
         </div>
       </li>
 
@@ -272,6 +295,33 @@
 
     </ul>
 
+    <!-- Newsletter (optional). Shown only once the Brevo form URL below is pasted in.
+         Replace PASTE_BREVO_FORM_ACTION_URL with the action URL from Brevo:
+         Forms > your form > Share > Embed > "Simple HTML" > the <form ... action="https://....sibforms.com/serve/..."> value. -->
+    <div class="updates" id="updates" hidden>
+      <h3>Monthly tools update</h3>
+      <p>Optional. One email a month with every new script and version from that month, and none in months with no news. Downloads never need it.</p>
+      <form id="updates-form" method="POST" action="PASTE_BREVO_FORM_ACTION_URL" target="updates-sink">
+        <div class="row">
+          <label for="updates-email" class="hp">Email address</label>
+          <input type="email" id="updates-email" name="EMAIL" autocomplete="email" placeholder="you@studio.com" required>
+          <button type="submit" class="btn">Subscribe</button>
+        </div>
+        <label class="consent">
+          <input type="checkbox" name="OPT_IN" value="1" required>
+          <span>Yes, send me the monthly Tools update: new scripts and new versions, once a month at most.
+            I can unsubscribe with one click from any email. I have read the <a href="../privacy/">Privacy Policy</a>.</span>
+        </label>
+        <div class="hp" aria-hidden="true"><input type="text" name="email_address_check" value="" tabindex="-1" autocomplete="off"></div>
+        <input type="hidden" name="locale" value="en">
+        <input type="hidden" name="html_type" value="simple">
+        <p class="fine">You'll get one email to confirm. Nothing is sent until you click its link.
+          Your email is stored by Brevo (EU) only for these updates, never shared or sold. <a href="../privacy/">Privacy Policy</a></p>
+        <p class="done" id="updates-done" role="status" aria-live="polite" hidden>Almost done: check your inbox and click the confirmation link.</p>
+      </form>
+      <iframe name="updates-sink" title="Subscription response" hidden></iframe>
+    </div>
+
     <p class="terms">
       Free to use in personal and commercial projects. Provided as is, without warranty: keep a copy of your files.
       Please don't resell or re-upload the scripts; link to this page instead.<br>
@@ -285,7 +335,7 @@
   <div class="container inner">
     <span>© 2026 Panos Lambrakis</span>
     <span class="center">Scripts made in Athens · no cookies, just a visit counter</span>
-    <span class="right"><a href="../">← Portfolio</a></span>
+    <span class="right"><a href="../privacy/">Privacy</a> · <a href="../">← Portfolio</a></span>
   </div>
 </footer>
 
@@ -304,6 +354,19 @@
     menu.style.display = open ? 'none' : 'flex';
     menuBtn.textContent = open ? 'Menu' : 'Close';
   });
+  // Newsletter: visible only after the real Brevo URL is pasted into the form's action.
+  (function () {
+    const box = document.getElementById('updates');
+    const form = document.getElementById('updates-form');
+    const ready = form && /^https:\/\/[^/]+\.sibforms\.com\//.test(form.getAttribute('action'));
+    if (!ready) { document.querySelectorAll('.upd-link').forEach((a) => a.remove()); return; }
+    box.hidden = false;
+    form.addEventListener('submit', () => {
+      document.getElementById('updates-done').hidden = false;
+      if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path: 'newsletter-signup', title: 'Newsletter: form sent', event: true });
+      setTimeout(() => { form.reset(); }, 300);
+    });
+  })();
 </script>
 <!-- Visit + download counter: GoatCounter, no cookies, no personal data -->
 <script data-goatcounter="https://panlamb.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
