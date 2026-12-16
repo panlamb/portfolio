@@ -295,13 +295,13 @@
 
     </ul>
 
-    <!-- Newsletter (optional). Shown only once the Brevo form URL below is pasted in.
-         Replace PASTE_BREVO_FORM_ACTION_URL with the action URL from Brevo:
-         Forms > your form > Share > Embed > "Simple HTML" > the <form ... action="https://....sibforms.com/serve/..."> value. -->
+    <!-- Newsletter (optional, monthly). Brevo form "Tools page" -> list "Tools updates", double opt-in.
+         The action URL comes from Brevo: Forms > Tools page > Share > Embed > "Simple HTML".
+         Field names (EMAIL, OPT_IN, email_address_check, locale, html_type) match that code. -->
     <div class="updates" id="updates" hidden>
       <h3>Monthly tools update</h3>
       <p>Optional. One email a month with every new script and version from that month, and none in months with no news. Downloads never need it.</p>
-      <form id="updates-form" method="POST" action="PASTE_BREVO_FORM_ACTION_URL" target="updates-sink">
+      <form id="updates-form" method="POST" action="https://7c36f344.sibforms.com/serve/MUIFAPJLzLM_fb04stHil58soAsQdsmxxbZiEkYRiNYkxcT9WZUcN-WghqlcCrZ79sBFIKH4Ji-EL5GVfMqUrTTkXBvgMORoqolxIotLf6TG0UPzP6JeUO-y7GvFdH8M0YGHVLMij884m0o1ogN-QMXkap5kKoMuJClHgnKHDwFcv-KNet3kdd2NhZnINNRKrok4wA21WzY0LQ70Hw==" target="updates-sink">
         <div class="row">
           <label for="updates-email" class="hp">Email address</label>
           <input type="email" id="updates-email" name="EMAIL" autocomplete="email" placeholder="you@studio.com" required>
