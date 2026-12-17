@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Video size calculator: fit a video under any MB limit · Panos Lambrakis</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Free calculator: enter duration, size limit, resolution and audio, get the exact Adobe Media Encoder and After Effects H.264/HEVC settings that fit the file with the least quality loss.">
+<link rel="canonical" href="https://panlamb.github.io/portfolio/tools/video-size/">
+<meta property="og:title" content="Video size calculator: fit a video under any MB limit">
+<meta property="og:description" content="Exact Media Encoder and After Effects settings for a target file size: bitrate, 2-pass, profile, level, keyframes, audio.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://panlamb.github.io/portfolio/tools/video-size/">
+<meta property="og:image" content="https://panlamb.github.io/portfolio/og-image.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link href="https://fonts.googleapis.com/css2?family=Varela+Round&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../style.css">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../favicon-32.png" sizes="32x32" type="image/png">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Video size calculator","url":"https://panlamb.github.io/portfolio/tools/video-size/","applicationCategory":"MultimediaApplication","operatingSystem":"Any (runs in the browser)","offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"author":{"@type":"Person","name":"Panos Lambrakis","url":"https://panlamb.github.io/portfolio/"}}
+</script>
+<style>
+  .vs { display: grid; grid-template-columns: minmax(280px, 380px) 1fr; gap: 40px; align-items: start; border-top: 1px solid var(--border); padding-top: 32px; }
+  .vs form { display: grid; gap: 18px; position: sticky; top: 88px; }
+  .vs fieldset { border: 0; display: grid; gap: 8px; min-width: 0; }
+  .vs legend, .vs label.f { font-family: var(--mono); font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: .08em; margin-bottom: 6px; padding: 0; }
+  .vs .field { display: grid; gap: 6px; }
+  .vs [hidden] { display: none; }
+  .vs input[type="text"], .vs input[type="number"], .vs select {
+    width: 100%; min-width: 0; font-family: var(--mono); font-size: 15px; padding: 10px 12px; color: var(--paper);
+    background: var(--surface); border: 1px solid var(--border); border-radius: 0; }
+  .vs select { appearance: none; background-image: linear-gradient(45deg, transparent 50%, var(--muted) 50%), linear-gradient(135deg, var(--muted) 50%, transparent 50%);
+    background-position: calc(100% - 18px) 50%, calc(100% - 13px) 50%; background-size: 5px 5px; background-repeat: no-repeat; padding-right: 34px; }
+  .vs input:focus-visible, .vs select:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+  .vs .pair { display: grid; grid-template-columns: 1fr auto 1fr; gap: 8px; align-items: center; }
+  .vs .pair span { color: var(--muted); font-family: var(--mono); }
+  .vs .hint { font-family: var(--mono); font-size: 12px; color: var(--muted); line-height: 1.5; }
+  .vs .seg { display: flex; flex-wrap: wrap; gap: 0; }
+  .vs .seg label { position: relative; }
+  .vs .seg input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+  .vs .seg span { display: block; font-family: var(--mono); font-size: 13px; padding: 9px 14px; border: 1px solid var(--border); margin: 0 -1px -1px 0; color: var(--paper); cursor: pointer; }
+  .vs .seg input:checked + span { background: var(--accent); color: var(--bg); border-color: var(--accent); }
+  .vs .seg input:focus-visible + span { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+  .vs-out { min-width: 0; scroll-margin-top: 88px; }
+  .summary { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border: 1px solid var(--border); }
+  .summary .big { padding: 18px 18px 16px; border-right: 1px solid var(--border); display: grid; gap: 4px; align-content: start; }
+  .summary .big:last-child { border-right: 0; }
+  .summary .lbl { font-family: var(--mono); font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: .08em; }
+  .summary b { font-family: var(--display); font-size: clamp(26px, 2.6vw, 40px); letter-spacing: var(--display-tighten); color: var(--paper); line-height: 1.05; }
+  .summary .unit { font-family: var(--mono); font-size: 12px; color: var(--muted); line-height: 1.45; }
+  .summary .grade b { font-size: clamp(22px, 2vw, 30px); }
+  .g-excellent b, .g-good b { color: var(--accent); }
+  .g-poor b, .g-bad b { color: #E0876A; }
+  .small { font-family: var(--mono); font-size: 12px; color: var(--muted); line-height: 1.6; margin-top: 10px; max-width: 90ch; }
+  .msg { border: 1px dashed var(--border); padding: 12px 16px; margin-top: 12px; font-size: 15px; line-height: 1.5; color: var(--paper); }
+  .msg.warn { border-color: #E0876A; border-style: solid; }
+  .msg.err { border-color: #E0876A; border-style: solid; font-family: var(--mono); font-size: 13px; }
+  .msg.sug { border-color: var(--accent); border-style: solid; }
+  .msg.sug b { font-family: var(--mono); font-size: 12px; text-transform: uppercase; letter-spacing: .08em; color: var(--accent); font-weight: 500; }
+  .msg ul { list-style: disc; padding-left: 18px; margin-top: 6px; }
+  .msg li { margin: 4px 0; }
+  .apply { font-family: var(--mono); font-size: 12px; color: var(--accent); border: 1px solid var(--accent); padding: 3px 8px; margin-left: 6px; }
+  .apply:hover { background: var(--accent); color: var(--bg); }
+
+  .apps { display: grid; grid-template-columns: 1fr 1fr; gap: 0; border: 1px solid var(--border); margin-top: 24px; }
+  .app-col { padding: 22px 22px 24px; min-width: 0; }
+  .app-col + .app-col { border-left: 1px solid var(--border); }
+  .app-col h3 { font-family: var(--display); font-weight: var(--display-weight); font-size: clamp(20px, 1.8vw, 26px); letter-spacing: var(--display-tighten); color: var(--paper); }
+  .app-col .where { margin-top: 8px; color: var(--paper); opacity: .82; font-size: 14px; line-height: 1.5; }
+  .app-col h4 { font-family: var(--mono); font-size: 11px; font-weight: 500; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); margin: 20px 0 6px; }
+  .kv { display: grid; }
+  .kv > div { display: grid; grid-template-columns: minmax(120px, 44%) 1fr; gap: 12px; padding: 7px 0; border-bottom: 1px solid var(--border); }
+  .kv dt { font-family: var(--mono); font-size: 13px; color: var(--muted); }
+  .kv dd { font-family: var(--mono); font-size: 13px; color: var(--paper); overflow-wrap: anywhere; }
+  .kv .hl dd { color: var(--accent); }
+  .copy-row { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; margin-top: 20px; }
+  .btn { display: inline-block; font-family: var(--mono); font-size: 13px; padding: 10px 16px; border: 1px solid var(--accent); color: var(--bg); background: var(--accent); white-space: nowrap; cursor: pointer; }
+  .copy-row .small { margin-top: 0; }
+
+  .notes { margin-top: 56px; border-top: 1px solid var(--border); padding-top: 28px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; }
+  .notes h2 { font-family: var(--display); font-weight: var(--display-weight); font-size: clamp(20px, 1.8vw, 26px); letter-spacing: var(--display-tighten); color: var(--paper); }
+  .notes p, .notes li { color: var(--paper); opacity: .82; line-height: 1.55; font-size: 15px; margin-top: 8px; }
+  .notes ul { list-style: disc; padding-left: 18px; }
+  .notes .src li { font-family: var(--mono); font-size: 12px; opacity: 1; color: var(--muted); }
+  .notes a { color: var(--accent); border-bottom: 1px solid currentColor; }
+  .back { font-family: var(--mono); font-size: 13px; color: var(--accent); }
+
+  @media (max-width: 1100px) {
+    .vs { grid-template-columns: 1fr; }
+    .vs form { position: static; }
+    .apps { grid-template-columns: 1fr; }
+    .app-col + .app-col { border-left: 0; border-top: 1px solid var(--border); }
+    .notes { grid-template-columns: 1fr; gap: 24px; }
+  }
+  @media (max-width: 720px) {
+    .summary { grid-template-columns: 1fr 1fr; }
+    .summary .big:nth-child(2) { border-right: 0; }
+    .summary .big:nth-child(-n+2) { border-bottom: 1px solid var(--border); }
+    .app-col { padding: 18px 16px 20px; }
+    .kv > div { grid-template-columns: 1fr; gap: 2px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="topnav">
+  <div class="container inner">
+    <a class="brand" href="../../#top" aria-label="Back to the portfolio">
+      <span class="brand-mark"></span>
+      <span><b>Panos Lambrakis</b><em>Motion Studio</em></span>
+    </a>
+    <nav class="nav-links" aria-label="Desktop navigation">
+      <a href="../../#work"><span class="num">01</span>Index</a>
+      <a href="../../#clients"><span class="num">02</span>Clients</a>
+      <a href="../../#info"><span class="num">03</span>Info</a>
+      <a href="../../#contact"><span class="num">04</span>Contact</a>
+      <a href="../" aria-current="page"><span class="num">05</span>Tools</a>
+    </nav>
+    <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Toggle mobile menu">Menu</button>
+    <div class="nav-meta">
+      <span>Athens, GR</span>
+      <span class="clock" id="clock">—:—:—</span>
+    </div>
+  </div>
+</header>
+
+<nav class="mobile-menu" id="mobile-menu" aria-label="Mobile navigation">
+  <a href="../../#work"><span class="num">01</span>Index</a>
+  <a href="../../#clients"><span class="num">02</span>Clients</a>
+  <a href="../../#info"><span class="num">03</span>Info</a>
+  <a href="../../#contact"><span class="num">04</span>Contact</a>
+  <a href="../"><span class="num">05</span>Tools</a>
+</nav>
+
+<main class="section" id="video-size">
+  <div class="container">
+    <div class="section-head">
+      <div class="label"><span class="num">05</span>Tools · Video size</div>
+      <span></span>
+      <p class="lede">
+        <a class="back" href="../">← All tools</a><br>
+        A client needs the video under 25 MB, or 10, or 100. Enter the length, the limit and the picture size:
+        you get the exact Media Encoder and After Effects settings that fit, with the least quality loss.
+        Runs in your browser; nothing is uploaded.
+      </p>
+    </div>
+
+    <div class="vs">
+      <form id="vs-form" novalidate>
+        <div class="field">
+          <label class="f" for="vs-platform">Where it goes</label>
+          <select id="vs-platform"></select>
+        </div>
+        <div class="field" id="vs-target-wrap" hidden>
+          <label class="f" for="vs-target">Size limit (MB)</label>
+          <input type="text" inputmode="decimal" id="vs-target" value="50" autocomplete="off">
+        </div>
+        <div class="field">
+          <label class="f" for="vs-duration">Duration</label>
+          <input type="text" inputmode="decimal" id="vs-duration" value="1:00" autocomplete="off" aria-describedby="vs-duration-hint">
+          <span class="hint" id="vs-duration-hint">Seconds (90) or minutes:seconds (1:30).</span>
+        </div>
+        <div class="field">
+          <label class="f" for="vs-size-preset">Export size (px)</label>
+          <select id="vs-size-preset">
+            <option value="">Custom</option>
+            <option value="3840x2160">3840 × 2160 · 4K 16:9</option>
+            <option value="2560x1440">2560 × 1440 · 1440p</option>
+            <option value="1920x1080" selected>1920 × 1080 · HD 16:9</option>
+            <option value="1080x1920">1080 × 1920 · 9:16 vertical</option>
+            <option value="1080x1350">1080 × 1350 · 4:5</option>
+            <option value="1080x1080">1080 × 1080 · 1:1</option>
+            <option value="1280x720">1280 × 720 · 720p</option>
+            <option value="720x1280">720 × 1280 · 9:16 small</option>
+            <option value="854x480">854 × 480 · 480p</option>
+          </select>
+          <div class="pair">
+            <input type="number" id="vs-width" value="1920" min="16" max="8192" step="2" aria-label="Width in pixels">
+            <span aria-hidden="true">×</span>
+            <input type="number" id="vs-height" value="1080" min="16" max="8192" step="2" aria-label="Height in pixels">
+          </div>
+        </div>
+        <div class="field">
+          <label class="f" for="vs-fps">Frame rate</label>
+          <select id="vs-fps">
+            <option value="23.976">23.976</option>
+            <option value="24">24</option>
+            <option value="25" selected>25</option>
+            <option value="29.97">29.97</option>
+            <option value="30">30</option>
+            <option value="48">48</option>
+            <option value="50">50</option>
+            <option value="59.94">59.94</option>
+            <option value="60">60</option>
+          </select>
+        </div>
+        <fieldset>
+          <legend>Audio</legend>
+          <div class="seg">
+            <label><input type="radio" name="audio" value="stereo" checked><span>Stereo</span></label>
+            <label><input type="radio" name="audio" value="mono"><span>Mono</span></label>
+            <label><input type="radio" name="audio" value="none"><span>No audio</span></label>
+          </div>
+        </fieldset>
+        <div class="field">
+          <label class="f" for="vs-content">What's in the picture</label>
+          <select id="vs-content"></select>
+          <span class="hint">Flat shapes and type need far fewer bits than grain or fast footage.</span>
+        </div>
+        <fieldset>
+          <legend>Codec</legend>
+          <div class="seg">
+            <label><input type="radio" name="codec" value="h264" checked><span>H.264 · plays everywhere</span></label>
+            <label><input type="radio" name="codec" value="hevc"><span>HEVC · smaller</span></label>
+          </div>
+        </fieldset>
+      </form>
+
+      <div class="vs-out" id="vs-out" aria-live="polite"></div>
+    </div>
+
+    <div class="notes">
+      <div>
+        <h2>Check the result</h2>
+        <ul>
+          <li>Look at the size in bytes, not the rounded MB. macOS Finder counts 1 MB = 1,000,000 bytes; Windows Explorer shows MiB (1,048,576 bytes) labelled "MB". The calculator uses the smaller one, so it fits both.</li>
+          <li>Over the limit? Lower the Target Bitrate by 5% and export again.</li>
+          <li>Always encode from the master (ProRes, the AE comp, the original file), never from an already compressed copy.</li>
+        </ul>
+      </div>
+      <div>
+        <h2>Why these settings</h2>
+        <ul>
+          <li>File size is bitrate × time. VBR 2 pass reads the whole video first, then spends the bits where the motion is, and lands close to the target.</li>
+          <li>Quality is judged by bits per pixel: the same bitrate looks worse at a bigger size or a higher frame rate. When the budget is tight, a smaller size or half the frame rate looks better than blocky full HD.</li>
+          <li>When the limit leaves plenty of room, the bitrate stops where extra bits stop showing.</li>
+        </ul>
+      </div>
+      <div class="src">
+        <h2>Limits used</h2>
+        <p>Checked 17 Dec 2026. Platforms change these; check before a big delivery.</p>
+        <ul>
+          <li>Gmail 25 MB: <a href="https://support.google.com/mail/answer/6584" target="_blank" rel="noopener">Google</a></li>
+          <li>Outlook.com 20 MB, Exchange default 10 MB: <a href="https://support.microsoft.com/kb/2222370" target="_blank" rel="noopener">Microsoft</a></li>
+          <li>Discord 20 MB free, 50 MB Nitro Basic: <a href="https://support.discord.com/hc/en-us/articles/25444343291031" target="_blank" rel="noopener">Discord</a></li>
+          <li>X 512 MB, 2:20 on free accounts: <a href="https://help.x.com/en/using-x/x-videos" target="_blank" rel="noopener">X</a></li>
+          <li>LinkedIn 5 GB, 3 s to 15 min: LinkedIn Help, "Video sharing troubleshooting"</li>
+          <li>Telegram 2 GB: <a href="https://telegram.org/blog/700-million-and-premium" target="_blank" rel="noopener">Telegram</a></li>
+          <li>WhatsApp 100 MB as video (desktop/web), 2 GB as document: reported Oct 2026</li>
+          <li>Upload bitrates: <a href="https://support.google.com/youtube/answer/1722171" target="_blank" rel="noopener">YouTube</a></li>
+          <li>Field names: <a href="https://helpx.adobe.com/media-encoder/desktop/encoding-and-exporting/export-settings-reference.html" target="_blank" rel="noopener">Adobe Media Encoder</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="container inner">
+    <span>© 2026 Panos Lambrakis</span>
+    <span class="center">Made in Athens · no cookies, just a visit counter</span>
+    <span class="right"><a href="../../privacy/">Privacy</a> · <a href="../">← Tools</a></span>
+  </div>
+</footer>
+
+<script src="calc.js"></script>
+<script src="app.js"></script>
+<script>
+  function tick() {
+    const p = new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Athens', hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false }).formatToParts(new Date());
+    const g = (t) => p.find((x) => x.type === t).value;
+    const el = document.getElementById('clock');
+    if (el) el.textContent = `${g('hour')}:${g('minute')}:${g('second')}`;
+  }
+  tick(); setInterval(tick, 1000);
+  const menuBtn = document.getElementById('mobile-menu-btn');
+  const menu = document.getElementById('mobile-menu');
+  menuBtn.addEventListener('click', () => {
+    const open = menu.style.display === 'flex';
+    menu.style.display = open ? 'none' : 'flex';
+    menuBtn.textContent = open ? 'Menu' : 'Close';
+  });
+</script>
+<!-- Visit counter: GoatCounter, no cookies, no personal data -->
+<script data-goatcounter="https://panlamb.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>

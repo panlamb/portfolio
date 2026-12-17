@@ -62,6 +62,11 @@
   .updates .done { font-family: var(--mono); font-size: 13px; color: var(--accent); }
   .updates .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
   @media (max-width: 720px) { .updates { padding: 20px 18px; } }
+  .webtool { display: flex; gap: 18px 28px; align-items: center; justify-content: space-between; flex-wrap: wrap;
+             border: 1px solid var(--border); background: var(--surface); padding: 20px 24px; margin: 0 0 28px; max-width: 100ch; }
+  .webtool h3 { margin: 0; font-family: var(--display); font-weight: var(--display-weight); font-size: clamp(20px, 2vw, 26px); letter-spacing: var(--display-tighten); color: var(--paper); }
+  .webtool .app { font-family: var(--mono); font-size: 12px; color: var(--muted); margin-left: 10px; text-transform: uppercase; letter-spacing: .08em; }
+  .webtool p { margin: 6px 0 0; color: var(--paper); opacity: .82; max-width: 62ch; line-height: 1.5; }
   @media (max-width: 720px) {
     .tool, .tool.has-video { grid-template-columns: 1fr; }
     .tool .vid { width: 100%; }
@@ -120,6 +125,14 @@
       with a short description and screenshots: the error or the script's report, your Layers panel, the dialog settings.
       Add the script version, your After Effects / Illustrator version and Windows or Mac. I read every one.
     </p>
+
+    <div class="webtool" id="video-size">
+      <div>
+        <h3>Video size calculator<span class="app">Web tool · new</span></h3>
+        <p>Need a video under 25 MB for email, or 20 MB for Discord? Get the exact Media Encoder and After Effects settings that fit, with the least quality loss.</p>
+      </div>
+      <a class="btn" href="video-size/" data-goatcounter-click="video-size-open" data-goatcounter-title="Open Video size calculator">Open the calculator</a>
+    </div>
 
     <ul class="tools">
 
