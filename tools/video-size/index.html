@@ -21,9 +21,10 @@
 </script>
 <style>
   .vs-wrap { max-width: 920px; border-top: 1px solid var(--border); padding-top: 32px; }
-  .vs-form { display: grid; grid-template-columns: minmax(0,1.4fr) minmax(0,1fr) minmax(0,1fr); gap: 16px 20px; align-items: end; }
+  .vs-form { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr) minmax(0,1fr); gap: 16px 20px; align-items: end; }
   .vs-form .field { display: grid; gap: 6px; min-width: 0; }
-  .vs-form .wide { grid-column: 1 / -1; }
+  .vs-form .wide, .vs-form .grp { grid-column: 1 / -1; }
+  .vs-form .grp { font-family: var(--display); font-weight: var(--display-weight); font-size: 20px; letter-spacing: var(--display-tighten); color: var(--paper); margin-top: 8px; }
   .vs-form [hidden] { display: none; }
   .vs-form .f { font-family: var(--mono); font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: .08em; padding: 0; }
   .vs-form fieldset { border: 0; min-width: 0; }
@@ -84,6 +85,7 @@
   @media (max-width: 720px) {
     .vs-form { grid-template-columns: minmax(0,1fr) minmax(0,1fr); }
     .vs-form .f-platform, .vs-form > [role="radiogroup"] { grid-column: 1 / -1; }
+    .vs-form .f-duration { grid-column: 1 / -1; }
     details.more[open] .more-grid { grid-template-columns: 1fr; }
     .result { padding: 20px 18px; }
     .steps li { grid-template-columns: 28px 1fr; }
@@ -136,15 +138,8 @@
 
     <div class="vs-wrap">
       <form id="vs-form" class="vs-form" novalidate>
-        <div class="field f-platform">
-          <label class="f" for="vs-platform">Where it goes</label>
-          <select id="vs-platform"></select>
-        </div>
-        <div class="field" id="vs-target-wrap">
-          <label class="f" for="vs-target">Target size (MB)</label>
-          <input type="text" inputmode="decimal" id="vs-target" value="25" autocomplete="off" placeholder="e.g. 25">
-        </div>
-        <div class="field">
+        <h2 class="grp">1 · Your video</h2>
+        <div class="field f-duration">
           <label class="f" for="vs-duration">Duration</label>
           <input type="text" inputmode="decimal" id="vs-duration" value="1:00" autocomplete="off" placeholder="1:30">
         </div>
@@ -163,13 +158,6 @@
             <option value="">Other…</option>
           </select>
         </div>
-        <div class="field wide" id="vs-custom-size" hidden>
-          <div class="pair">
-            <input type="number" id="vs-width" value="1920" min="16" max="8192" step="2" aria-label="Width in pixels">
-            <span aria-hidden="true">×</span>
-            <input type="number" id="vs-height" value="1080" min="16" max="8192" step="2" aria-label="Height in pixels">
-          </div>
-        </div>
         <div class="field">
           <label class="f" for="vs-fps">Frame rate</label>
           <select id="vs-fps">
@@ -184,6 +172,13 @@
             <option value="60">60</option>
           </select>
         </div>
+        <div class="field wide" id="vs-custom-size" hidden>
+          <div class="pair">
+            <input type="number" id="vs-width" value="1920" min="16" max="8192" step="2" aria-label="Width in pixels">
+            <span aria-hidden="true">×</span>
+            <input type="number" id="vs-height" value="1080" min="16" max="8192" step="2" aria-label="Height in pixels">
+          </div>
+        </div>
         <div class="field" role="radiogroup" aria-labelledby="vs-audio-l">
           <span class="f" id="vs-audio-l">Audio</span>
           <div class="seg">
@@ -191,6 +186,15 @@
             <label><input type="radio" name="audio" value="mono"><span>Mono</span></label>
             <label><input type="radio" name="audio" value="none"><span>None</span></label>
           </div>
+        </div>
+        <h2 class="grp">2 · What you need</h2>
+        <div class="field f-platform">
+          <label class="f" for="vs-platform">Where it goes</label>
+          <select id="vs-platform"></select>
+        </div>
+        <div class="field" id="vs-target-wrap">
+          <label class="f" for="vs-target">Target size (MB)</label>
+          <input type="text" inputmode="decimal" id="vs-target" value="25" autocomplete="off" placeholder="e.g. 25">
         </div>
         <details class="more">
           <summary>More options</summary>
