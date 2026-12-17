@@ -41,148 +41,110 @@
     };
   }
 
-  function rows(list) {
-    return '<dl class="kv">' + list.map(function (r) {
-      return '<div' + (r[2] ? ' class="hl"' : '') + '><dt>' + esc(r[0]) + '</dt><dd>' + esc(r[1]) + '</dd></div>';
-    }).join('') + '</dl>';
+  var tab = 'ame';
+
+  function stepsHtml(list) {
+    return '<ol class="steps">' + list.map(function (r) {
+      return '<li><span class="n">' + esc(r[0]) + (r[2] ? '<em>' + esc(r[2]) + '</em>' : '') + '</span><span class="v">' + esc(r[1]) + '</span></li>';
+    }).join('') + '</ol>';
   }
 
-  function ameBlock(r, o) {
-    var p = r.ame, hevc = r.codec === 'hevc';
-    var head = '<h3>Adobe Media Encoder</h3><p class="where">Drop the file (or queue the comp from After Effects: Composition › Add to Adobe Media Encoder Queue). Click the preset name to open Export Settings.</p>';
-    var t = [];
-    t.push('<h4>Top of Export Settings</h4>' + rows([
-      ['Format', hevc ? 'HEVC (H.265)' : 'H.264', 1],
-      ['Preset', 'Custom (any H.264 preset, then change the fields below)']
-    ]));
-    var vid = [
-      ['Width × Height', r.width + ' × ' + r.height + ' (untick Match Source if you change it)'],
-      ['Frame Rate', fmtFps(r.fps)],
-      ['Field Order', 'Progressive'],
-      ['Aspect', 'Square Pixels (1.0)'],
-      ['Performance', hevc ? 'Software Encoding (best quality per bit)' : 'Software Encoding (VBR, 2 Pass needs it on most systems)', 1],
-      ['Profile', hevc ? 'Main' : 'High', 1],
-      ['Level', (p.level || '—') + (p.level ? ' (or higher)' : ''), 1],
-      ['Bitrate Encoding', p.passes, 1],
-      ['Target Bitrate [Mbps]', p.videoMbps.toFixed(2), 1],
-      ['Maximum Bitrate [Mbps]', p.maxMbps.toFixed(2), 1],
-      ['Key Frame Distance', 'On · ' + r.keyframe + ' frames'],
-      ['Render at Maximum Depth', 'Off'],
-      ['Use Maximum Render Quality', 'On if you scale the picture down, else Off']
-    ];
-    t.push('<h4>Video tab</h4>' + rows(vid));
-    if (o.audio === 'none') {
-      t.push('<h4>Audio tab</h4>' + rows([['Export Audio', 'Off (untick at the top of Export Settings)', 1]]));
-    } else {
-      t.push('<h4>Audio tab</h4>' + rows([
-        ['Audio Format', 'AAC'],
-        ['Audio Codec', 'AAC'],
-        ['Sample Rate', '48000 Hz'],
-        ['Channels', o.audio === 'mono' ? 'Mono' : 'Stereo'],
-        ['Audio Quality', 'High'],
-        ['Bitrate [kbps]', String(p.audioKbps), 1]
-      ]));
-    }
-    t.push('<h4>Multiplexer tab</h4>' + rows([['Multiplexer', 'MP4'], ['Stream Compatibility', 'Standard']]));
-    t.push('<p class="small">Ignore Media Encoder\'s own "Estimated File Size": Adobe says it assumes constant bitrate and leaves out audio.</p>');
-    return head + t.join('');
+  function ameSteps(r, o) {
+    var p = r.ame, hevc = r.codec === 'hevc', L = [];
+    L.push(['Format', hevc ? 'HEVC (H.265)' : 'H.264', 'Export Settings, top']);
+    L.push(['Performance', 'Software Encoding', hevc ? 'Video tab' : 'Video tab · needed for 2 Pass']);
+    L.push(['Bitrate Encoding', p.passes]);
+    L.push(['Target Bitrate [Mbps]', p.videoMbps.toFixed(2)]);
+    L.push(['Maximum Bitrate [Mbps]', p.maxMbps.toFixed(2)]);
+    L.push(['Profile · Level', (hevc ? 'Main' : 'High') + ' · ' + (p.level || '—')]);
+    L.push(['Key Frame Distance', String(r.keyframe), 'tick the box']);
+    L.push(o.audio === 'none' ? ['Export Audio', 'Off', 'untick at the top'] : ['Audio Bitrate [kbps]', String(p.audioKbps), 'Audio tab · AAC · ' + (o.audio === 'mono' ? 'Mono' : 'Stereo')]);
+    return stepsHtml(L) + '<p class="rest">Leave everything else as it is. Ignore Media Encoder\'s "Estimated File Size": it leaves out audio.</p>';
   }
 
-  function aeBlock(r, o) {
-    if (!r.ae) {
-      return '<h3>After Effects · Render Queue</h3><p class="where">The Render Queue has no HEVC encoder. Send the comp to Media Encoder (Composition › Add to Adobe Media Encoder Queue) and use the settings on the left.</p>';
-    }
-    var p = r.ae;
-    var head = '<h3>After Effects · Render Queue</h3><p class="where">Composition › Add to Render Queue › click the Output Module name. One pass only, so the target sits ' + Math.round(C.MARGIN.onePass * 100) + '% under the limit instead of ' + Math.round(C.MARGIN.twoPass * 100) + '%. For a hard limit, Media Encoder is the safer choice.</p>';
-    var t = [];
-    t.push('<h4>Output Module Settings</h4>' + rows([
-      ['Format', 'H.264', 1],
-      ['Resize', 'Only if you change the size: ' + r.width + ' × ' + r.height + ', Resize Quality: High'],
-      ['Audio Output', o.audio === 'none' ? 'Off' : 'On · 48.000 kHz · ' + (o.audio === 'mono' ? 'Mono' : 'Stereo')]
-    ]));
-    t.push('<h4>Format Options… (H.264 Options)</h4>' + rows([
-      ['Performance', 'Software Encoding (or Hardware if it is the only choice)'],
-      ['Profile', 'High', 1],
-      ['Level', (p.level || '—') + (p.level ? ' (or higher)' : ''), 1],
-      ['Bitrate Encoding', 'VBR, 1 Pass', 1],
-      ['Target Bitrate [Mbps]', p.videoMbps.toFixed(2), 1],
-      ['Maximum Bitrate [Mbps]', p.maxMbps.toFixed(2), 1],
-      ['Key Frame Distance', r.keyframe + ' frames'],
-      ['Audio Bitrate [kbps]', o.audio === 'none' ? '—' : String(p.audioKbps), o.audio !== 'none']
-    ]));
-    t.push('<h4>Render Settings</h4>' + rows([
-      ['Quality', 'Best'],
-      ['Frame Rate', 'Use this frame rate: ' + fmtFps(r.fps) + ' (only if it differs from the comp)']
-    ]));
-    return head + t.join('');
+  function aeSteps(r, o) {
+    if (!r.ae) return '<p class="rest">After Effects has no HEVC encoder. Use Composition › Add to Adobe Media Encoder Queue, then the Media Encoder settings.</p>';
+    var p = r.ae, L = [];
+    L.push(['Format', 'H.264', 'Render Queue › Output Module']);
+    L.push(['Bitrate Encoding', 'VBR, 1 Pass', 'Format Options…']);
+    L.push(['Target Bitrate [Mbps]', p.videoMbps.toFixed(2)]);
+    L.push(['Maximum Bitrate [Mbps]', p.maxMbps.toFixed(2)]);
+    L.push(['Profile · Level', 'High · ' + (p.level || '—')]);
+    L.push(['Key Frame Distance', String(r.keyframe)]);
+    L.push(o.audio === 'none' ? ['Audio Output', 'Off'] : ['Audio Output', 'On · ' + (o.audio === 'mono' ? 'Mono' : 'Stereo') + ' · ' + p.audioKbps + ' kbps']);
+    return stepsHtml(L) + '<p class="rest">After Effects encodes in one pass, so it aims 10% under the limit. For a hard limit, Media Encoder lands closer.</p>';
   }
 
   function plainText(r, o) {
     var p = r.ame, L = [];
     L.push('Video size calculator · panlamb.github.io/portfolio/tools/video-size/');
     L.push(r.platform + (r.limitMB ? ' · limit ' + r.limitMB + ' MB' : '') + ' · ' + C.fmtDur(r.duration) + ' · ' + r.width + 'x' + r.height + ' @ ' + fmtFps(r.fps) + ' fps');
-    L.push('');
-    L.push('MEDIA ENCODER: ' + (r.codec === 'hevc' ? 'HEVC (H.265)' : 'H.264') + ' · Profile ' + (r.codec === 'hevc' ? 'Main' : 'High') + ' · Level ' + p.level +
-           ' · ' + p.passes + ' · Target ' + p.videoMbps.toFixed(2) + ' Mbps · Max ' + p.maxMbps.toFixed(2) + ' Mbps · Key Frame Distance ' + r.keyframe +
-           (o.audio === 'none' ? ' · no audio' : ' · AAC 48 kHz ' + o.audio + ' ' + p.audioKbps + ' kbps') + ' · MP4 · est. ' + p.estMB + ' MB');
-    if (r.ae) L.push('AFTER EFFECTS: H.264 · High · Level ' + r.ae.level + ' · VBR, 1 Pass · Target ' + r.ae.videoMbps.toFixed(2) + ' Mbps · Max ' + r.ae.maxMbps.toFixed(2) +
-           ' Mbps · Key Frame Distance ' + r.keyframe + (o.audio === 'none' ? '' : ' · AAC ' + r.ae.audioKbps + ' kbps') + ' · est. ' + r.ae.estMB + ' MB');
+    L.push('MEDIA ENCODER: ' + (r.codec === 'hevc' ? 'HEVC' : 'H.264') + ' · ' + p.passes + ' · Target ' + p.videoMbps.toFixed(2) + ' · Max ' + p.maxMbps.toFixed(2) + ' Mbps · ' +
+           (r.codec === 'hevc' ? 'Main' : 'High') + ' ' + p.level + ' · Key Frame Distance ' + r.keyframe + (o.audio === 'none' ? ' · no audio' : ' · AAC ' + p.audioKbps + ' kbps') + ' · ≈ ' + p.estMB + ' MB');
+    if (r.ae) L.push('AFTER EFFECTS: H.264 · VBR, 1 Pass · Target ' + r.ae.videoMbps.toFixed(2) + ' · Max ' + r.ae.maxMbps.toFixed(2) + ' Mbps · High ' + r.ae.level +
+           ' · Key Frame Distance ' + r.keyframe + (o.audio === 'none' ? '' : ' · AAC ' + r.ae.audioKbps + ' kbps') + ' · ≈ ' + r.ae.estMB + ' MB');
     return L.join('\n');
   }
 
   function render() {
     var o = read();
-    var isCustom = o.platform === 'custom';
-    $('vs-target-wrap').hidden = !isCustom;
+    $('vs-target-wrap').hidden = o.platform !== 'custom';
+    $('vs-custom-size').hidden = $('vs-size-preset').value !== '';
     var r = C.calculate(o);
     if (!r.ok) {
       out.innerHTML = '<div class="msg err">' + r.errors.map(esc).join('<br>') + '</div>';
       return;
     }
-    var p = r.ame;
-    var html = '';
-    html += '<div class="summary">';
-    html += '<div class="big"><span class="lbl">Video bitrate</span><b>' + p.videoMbps.toFixed(2) + '</b><span class="unit">Mbps</span></div>';
-    html += '<div class="big"><span class="lbl">Audio</span><b>' + (p.audioKbps || '—') + '</b><span class="unit">' + (p.audioKbps ? 'kbps AAC' : 'none') + '</span></div>';
-    html += '<div class="big"><span class="lbl">Expected file</span><b>≈ ' + p.estMB + '</b><span class="unit">MB' + (r.limitMB ? ' of ' + r.limitMB : '') + '</span></div>';
-    html += '<div class="big grade g-' + p.grade.key + '"><span class="lbl">Quality</span><b>' + esc(p.grade.label) + '</b><span class="unit">' + esc(p.grade.text) + '</span></div>';
-    html += '</div>';
-    html += '<p class="small">' + (r.mode === 'size'
-      ? 'Budget: ' + r.limitMB + ' MB over ' + C.fmtDur(r.duration) + ', ' + Math.round(C.MARGIN.twoPass * 100) + '% kept free for the encoder and the MP4 wrapper. 1 MB = 1,000,000 bytes.'
-      : 'No tight size limit here: the platform re-encodes, so you upload a clean master at YouTube\'s published upload bitrate.') + ' Bits per pixel: ' + p.bpp.toFixed(3) + '.</p>';
+    var p = tab === 'ae' && r.ae ? r.ae : r.ame;
+    var bad = p.grade.key === 'poor' || p.grade.key === 'bad';
+    var html = '<div class="result">';
+    html += '<div class="k">Target bitrate</div>';
+    html += '<div class="main">' + p.videoMbps.toFixed(2) + '<small>Mbps</small></div>';
+    html += '<p class="line">File ≈ <b>' + p.estMB + ' MB</b>' + (r.limitMB ? ' of ' + r.limitMB : '') +
+            ' · Audio <b>' + (p.audioKbps ? p.audioKbps + ' kbps' : 'none') + '</b>' +
+            ' · Quality <b class="' + (bad ? 'g-bad' : '') + '">' + esc(p.grade.label) + '</b></p>';
 
-    var msgs = '';
-    r.warnings.forEach(function (w) { msgs += '<div class="msg warn">' + esc(w) + '</div>'; });
-    r.notes.forEach(function (w) { msgs += '<div class="msg">' + esc(w) + '</div>'; });
-    if (r.suggestions && r.suggestions.length) {
-      msgs += '<div class="msg sug"><b>Better quality at the same size</b><ul>' + r.suggestions.map(function (s, i) {
-        var btn = s.kind === 'resize' ? ' <button type="button" class="apply" data-i="' + i + '">Apply</button>' :
-                  s.kind === 'hevc' ? ' <button type="button" class="apply" data-i="' + i + '">Try HEVC</button>' :
-                  s.kind === 'audio' ? ' <button type="button" class="apply" data-i="' + i + '">Use mono</button>' : '';
-        return '<li>' + esc(s.text) + btn + '</li>';
-      }).join('') + '</ul></div>';
+    // At most two short messages: a warning first, then the best tip.
+    var msgs = [];
+    r.warnings.forEach(function (w) { msgs.push('<div class="msg warn">' + esc(w) + '</div>'); });
+    var sug = (r.suggestions || []).filter(function (s) { return s.kind === 'resize'; })[0] || (r.suggestions || [])[0];
+    if (sug) {
+      var label = sug.kind === 'resize' ? 'Apply' : sug.kind === 'hevc' ? 'Use HEVC' : 'Use mono';
+      msgs.push('<div class="msg">' + esc(sug.text) + ' <button type="button" class="apply">' + label + '</button></div>');
+    } else if (r.notes.length) {
+      msgs.push('<div class="msg">' + esc(r.notes[0]) + '</div>');
     }
-    html += msgs;
+    html += msgs.slice(0, 2).join('') + '</div>';
 
-    html += '<div class="apps"><section class="app-col">' + ameBlock(r, o) + '</section><section class="app-col">' + aeBlock(r, o) + '</section></div>';
-    html += '<div class="copy-row"><button type="button" class="btn" id="vs-copy" data-goatcounter-click="video-size-copy" data-goatcounter-title="Video size calculator: copy settings">Copy settings as text</button><span class="small" id="vs-copied" role="status" aria-live="polite"></span></div>';
+    html += '<div class="app-tabs" role="tablist">' +
+      '<button type="button" role="tab" data-tab="ame" aria-selected="' + (tab === 'ame') + '">Media Encoder</button>' +
+      '<button type="button" role="tab" data-tab="ae" aria-selected="' + (tab === 'ae') + '">After Effects</button></div>';
+    html += '<div role="tabpanel">' + (tab === 'ae' ? aeSteps(r, o) : ameSteps(r, o)) + '</div>';
+    html += '<div class="copy-row"><button type="button" class="btn" id="vs-copy" data-goatcounter-click="video-size-copy" data-goatcounter-title="Video size calculator: copy settings">Copy settings</button><span class="hint" id="vs-copied" role="status" aria-live="polite"></span></div>';
     out.innerHTML = html;
 
-    out.querySelectorAll('.apply').forEach(function (b) {
-      b.addEventListener('click', function () {
-        var s = r.suggestions[+b.getAttribute('data-i')];
-        if (s.kind === 'resize') { $('vs-width').value = s.w; $('vs-height').value = s.h; $('vs-fps').value = String(s.fps); }
-        if (s.kind === 'hevc') form.querySelector('input[name="codec"][value="hevc"]').checked = true;
-        if (s.kind === 'audio') form.querySelector('input[name="audio"][value="mono"]').checked = true;
-        render();
-        $('vs-out').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
-      });
+    var ap = out.querySelector('.apply');
+    if (ap) ap.addEventListener('click', function () {
+      if (sug.kind === 'resize') {
+        $('vs-width').value = sug.w; $('vs-height').value = sug.h; $('vs-fps').value = String(sug.fps);
+        syncPreset();
+      }
+      if (sug.kind === 'hevc') form.querySelector('input[name="codec"][value="hevc"]').checked = true;
+      if (sug.kind === 'audio') form.querySelector('input[name="audio"][value="mono"]').checked = true;
+      render();
+    });
+    out.querySelectorAll('[data-tab]').forEach(function (b) {
+      b.addEventListener('click', function () { tab = b.getAttribute('data-tab'); render(); out.querySelector('[data-tab="' + tab + '"]').focus(); });
     });
     $('vs-copy').addEventListener('click', function () {
-      var txt = plainText(r, o);
       var done = function () { $('vs-copied').textContent = 'Copied.'; };
-      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(done, function () { $('vs-copied').textContent = 'Copy failed: select the tables instead.'; });
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(plainText(r, o)).then(done, function () { $('vs-copied').textContent = 'Copy failed.'; });
     });
+  }
+
+  function syncPreset() {
+    var v = $('vs-width').value + 'x' + $('vs-height').value, sel = $('vs-size-preset');
+    sel.value = Array.prototype.some.call(sel.options, function (op) { return op.value === v; }) ? v : '';
   }
 
   // One event per visit, on the first change the visitor makes.
@@ -195,16 +157,7 @@
   // Size presets.
   $('vs-size-preset').addEventListener('change', function () {
     var v = this.value;
-    if (!v) return;
-    var wh = v.split('x');
-    $('vs-width').value = wh[0]; $('vs-height').value = wh[1];
-    render();
-  });
-  ['vs-width', 'vs-height'].forEach(function (id) {
-    $(id).addEventListener('input', function () {
-      var v = $('vs-width').value + 'x' + $('vs-height').value, sel = $('vs-size-preset');
-      sel.value = Array.prototype.some.call(sel.options, function (op) { return op.value === v; }) ? v : '';
-    });
+    if (v) { var wh = v.split('x'); $('vs-width').value = wh[0]; $('vs-height').value = wh[1]; }
   });
 
   form.addEventListener('input', function () { render(); countUse(); });

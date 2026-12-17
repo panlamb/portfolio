@@ -20,85 +20,74 @@
 {"@context":"https://schema.org","@type":"WebApplication","name":"Video size calculator","url":"https://panlamb.github.io/portfolio/tools/video-size/","applicationCategory":"MultimediaApplication","operatingSystem":"Any (runs in the browser)","offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"author":{"@type":"Person","name":"Panos Lambrakis","url":"https://panlamb.github.io/portfolio/"}}
 </script>
 <style>
-  .vs { display: grid; grid-template-columns: minmax(280px, 380px) 1fr; gap: 40px; align-items: start; border-top: 1px solid var(--border); padding-top: 32px; }
-  .vs form { display: grid; gap: 18px; position: sticky; top: 88px; }
-  .vs fieldset { border: 0; display: grid; gap: 8px; min-width: 0; }
-  .vs legend, .vs label.f { font-family: var(--mono); font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: .08em; margin-bottom: 6px; padding: 0; }
-  .vs .field { display: grid; gap: 6px; }
-  .vs [hidden] { display: none; }
-  .vs input[type="text"], .vs input[type="number"], .vs select {
+  .vs-wrap { max-width: 920px; border-top: 1px solid var(--border); padding-top: 32px; }
+  .vs-form { display: grid; grid-template-columns: minmax(0,1.4fr) minmax(0,1fr) minmax(0,1fr); gap: 16px 20px; align-items: end; }
+  .vs-form .field { display: grid; gap: 6px; min-width: 0; }
+  .vs-form .wide { grid-column: 1 / -1; }
+  .vs-form [hidden] { display: none; }
+  .vs-form .f { font-family: var(--mono); font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: .08em; padding: 0; }
+  .vs-form fieldset { border: 0; min-width: 0; }
+  .vs-form input[type="text"], .vs-form input[type="number"], .vs-form select {
     width: 100%; min-width: 0; font-family: var(--mono); font-size: 15px; padding: 10px 12px; color: var(--paper);
     background: var(--surface); border: 1px solid var(--border); border-radius: 0; }
-  .vs select { appearance: none; background-image: linear-gradient(45deg, transparent 50%, var(--muted) 50%), linear-gradient(135deg, var(--muted) 50%, transparent 50%);
+  .vs-form select { appearance: none; background-image: linear-gradient(45deg, transparent 50%, var(--muted) 50%), linear-gradient(135deg, var(--muted) 50%, transparent 50%);
     background-position: calc(100% - 18px) 50%, calc(100% - 13px) 50%; background-size: 5px 5px; background-repeat: no-repeat; padding-right: 34px; }
-  .vs input:focus-visible, .vs select:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
-  .vs .pair { display: grid; grid-template-columns: 1fr auto 1fr; gap: 8px; align-items: center; }
-  .vs .pair span { color: var(--muted); font-family: var(--mono); }
-  .vs .hint { font-family: var(--mono); font-size: 12px; color: var(--muted); line-height: 1.5; }
-  .vs .seg { display: flex; flex-wrap: wrap; gap: 0; }
-  .vs .seg label { position: relative; }
-  .vs .seg input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
-  .vs .seg span { display: block; font-family: var(--mono); font-size: 13px; padding: 9px 14px; border: 1px solid var(--border); margin: 0 -1px -1px 0; color: var(--paper); cursor: pointer; }
-  .vs .seg input:checked + span { background: var(--accent); color: var(--bg); border-color: var(--accent); }
-  .vs .seg input:focus-visible + span { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .vs-form input:focus-visible, .vs-form select:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+  .pair { display: grid; grid-template-columns: 1fr auto 1fr; gap: 8px; align-items: center; }
+  .pair span { color: var(--muted); font-family: var(--mono); }
+  .seg { display: flex; flex-wrap: wrap; }
+  .seg label { position: relative; }
+  .seg input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+  .seg span { display: block; font-family: var(--mono); font-size: 13px; padding: 10px 14px; border: 1px solid var(--border); margin: 0 -1px -1px 0; color: var(--paper); cursor: pointer; }
+  .seg input:checked + span { background: var(--accent); color: var(--bg); border-color: var(--accent); }
+  .seg input:focus-visible + span { outline: 2px solid var(--accent); outline-offset: 2px; }
+  details.more { grid-column: 1 / -1; }
+  details.more summary, details.how summary { font-family: var(--mono); font-size: 13px; color: var(--accent); cursor: pointer; width: max-content; max-width: 100%; }
+  details.more[open] .more-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 20px; margin-top: 14px; }
+  .hint { font-family: var(--mono); font-size: 12px; color: var(--muted); line-height: 1.5; }
 
-  .vs-out { min-width: 0; scroll-margin-top: 88px; }
-  .summary { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border: 1px solid var(--border); }
-  .summary .big { padding: 18px 18px 16px; border-right: 1px solid var(--border); display: grid; gap: 4px; align-content: start; }
-  .summary .big:last-child { border-right: 0; }
-  .summary .lbl { font-family: var(--mono); font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: .08em; }
-  .summary b { font-family: var(--display); font-size: clamp(26px, 2.6vw, 40px); letter-spacing: var(--display-tighten); color: var(--paper); line-height: 1.05; }
-  .summary .unit { font-family: var(--mono); font-size: 12px; color: var(--muted); line-height: 1.45; }
-  .summary .grade b { font-size: clamp(22px, 2vw, 30px); }
-  .g-excellent b, .g-good b { color: var(--accent); }
-  .g-poor b, .g-bad b { color: #E0876A; }
-  .small { font-family: var(--mono); font-size: 12px; color: var(--muted); line-height: 1.6; margin-top: 10px; max-width: 90ch; }
-  .msg { border: 1px dashed var(--border); padding: 12px 16px; margin-top: 12px; font-size: 15px; line-height: 1.5; color: var(--paper); }
-  .msg.warn { border-color: #E0876A; border-style: solid; }
-  .msg.err { border-color: #E0876A; border-style: solid; font-family: var(--mono); font-size: 13px; }
-  .msg.sug { border-color: var(--accent); border-style: solid; }
-  .msg.sug b { font-family: var(--mono); font-size: 12px; text-transform: uppercase; letter-spacing: .08em; color: var(--accent); font-weight: 500; }
-  .msg ul { list-style: disc; padding-left: 18px; margin-top: 6px; }
-  .msg li { margin: 4px 0; }
+  .vs-out { margin-top: 36px; scroll-margin-top: 88px; }
+  .result { border: 1px solid var(--border); background: var(--surface); padding: 26px 28px; }
+  .result .k { font-family: var(--mono); font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: .08em; }
+  .result .main { font-family: var(--display); font-weight: var(--display-weight); font-size: clamp(34px, 5vw, 56px); letter-spacing: var(--display-tighten); color: var(--accent); line-height: 1.05; margin-top: 6px; }
+  .result .main small { font-size: .45em; color: var(--paper); margin-left: 6px; }
+  .result .line { margin-top: 12px; font-size: 16px; line-height: 1.5; color: var(--paper); }
+  .result .line b { color: var(--accent); font-weight: 400; }
+  .g-poor, .g-bad { color: #E0876A !important; }
+  .msg { margin-top: 14px; font-size: 15px; line-height: 1.5; color: var(--paper); padding-left: 14px; border-left: 2px solid var(--accent); }
+  .msg.warn, .msg.err { border-left-color: #E0876A; }
   .apply { font-family: var(--mono); font-size: 12px; color: var(--accent); border: 1px solid var(--accent); padding: 3px 8px; margin-left: 6px; }
   .apply:hover { background: var(--accent); color: var(--bg); }
 
-  .apps { display: grid; grid-template-columns: 1fr 1fr; gap: 0; border: 1px solid var(--border); margin-top: 24px; }
-  .app-col { padding: 22px 22px 24px; min-width: 0; }
-  .app-col + .app-col { border-left: 1px solid var(--border); }
-  .app-col h3 { font-family: var(--display); font-weight: var(--display-weight); font-size: clamp(20px, 1.8vw, 26px); letter-spacing: var(--display-tighten); color: var(--paper); }
-  .app-col .where { margin-top: 8px; color: var(--paper); opacity: .82; font-size: 14px; line-height: 1.5; }
-  .app-col h4 { font-family: var(--mono); font-size: 11px; font-weight: 500; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); margin: 20px 0 6px; }
-  .kv { display: grid; }
-  .kv > div { display: grid; grid-template-columns: minmax(120px, 44%) 1fr; gap: 12px; padding: 7px 0; border-bottom: 1px solid var(--border); }
-  .kv dt { font-family: var(--mono); font-size: 13px; color: var(--muted); }
-  .kv dd { font-family: var(--mono); font-size: 13px; color: var(--paper); overflow-wrap: anywhere; }
-  .kv .hl dd { color: var(--accent); }
-  .copy-row { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; margin-top: 20px; }
+  .app-tabs { display: flex; margin-top: 32px; border-bottom: 1px solid var(--border); }
+  .app-tabs button { font-family: var(--mono); font-size: 14px; padding: 12px 18px; color: var(--muted); border-bottom: 2px solid transparent; margin-bottom: -1px; }
+  .app-tabs button[aria-selected="true"] { color: var(--paper); border-bottom-color: var(--accent); }
+  .steps { list-style: none; counter-reset: s; margin-top: 18px; }
+  .steps li { counter-increment: s; display: grid; grid-template-columns: 34px 1fr auto; gap: 4px 12px; align-items: baseline; padding: 11px 0; border-bottom: 1px solid var(--border); }
+  .steps li::before { content: counter(s, decimal-leading-zero); font-family: var(--mono); font-size: 12px; color: var(--muted); }
+  .steps .n { font-size: 15px; color: var(--paper); }
+  .steps .n em { font-style: normal; color: var(--muted); font-family: var(--mono); font-size: 12px; display: block; margin-top: 2px; }
+  .steps .v { font-family: var(--mono); font-size: 15px; color: var(--accent); text-align: right; }
+  .rest { font-family: var(--mono); font-size: 12px; color: var(--muted); margin-top: 12px; line-height: 1.6; }
+  .copy-row { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; margin-top: 22px; }
   .btn { display: inline-block; font-family: var(--mono); font-size: 13px; padding: 10px 16px; border: 1px solid var(--accent); color: var(--bg); background: var(--accent); white-space: nowrap; cursor: pointer; }
-  .copy-row .small { margin-top: 0; }
+  .copy-row .hint { margin: 0; }
 
-  .notes { margin-top: 56px; border-top: 1px solid var(--border); padding-top: 28px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; }
-  .notes h2 { font-family: var(--display); font-weight: var(--display-weight); font-size: clamp(20px, 1.8vw, 26px); letter-spacing: var(--display-tighten); color: var(--paper); }
-  .notes p, .notes li { color: var(--paper); opacity: .82; line-height: 1.55; font-size: 15px; margin-top: 8px; }
-  .notes ul { list-style: disc; padding-left: 18px; }
-  .notes .src li { font-family: var(--mono); font-size: 12px; opacity: 1; color: var(--muted); }
-  .notes a { color: var(--accent); border-bottom: 1px solid currentColor; }
+  details.how { margin-top: 48px; border-top: 1px solid var(--border); padding-top: 20px; max-width: 920px; }
+  .how-body { display: grid; gap: 8px; margin-top: 14px; }
+  .how-body h2 { font-family: var(--mono); font-size: 12px; font-weight: 500; color: var(--muted); text-transform: uppercase; letter-spacing: .08em; margin-top: 14px; }
+  .how-body li { color: var(--paper); opacity: .82; line-height: 1.55; font-size: 15px; margin: 4px 0 0 18px; list-style: disc; }
+  .how-body .src li { font-family: var(--mono); font-size: 12px; opacity: 1; color: var(--muted); }
+  .how-body a { color: var(--accent); border-bottom: 1px solid currentColor; }
   .back { font-family: var(--mono); font-size: 13px; color: var(--accent); }
 
-  @media (max-width: 1100px) {
-    .vs { grid-template-columns: 1fr; }
-    .vs form { position: static; }
-    .apps { grid-template-columns: 1fr; }
-    .app-col + .app-col { border-left: 0; border-top: 1px solid var(--border); }
-    .notes { grid-template-columns: 1fr; gap: 24px; }
-  }
   @media (max-width: 720px) {
-    .summary { grid-template-columns: 1fr 1fr; }
-    .summary .big:nth-child(2) { border-right: 0; }
-    .summary .big:nth-child(-n+2) { border-bottom: 1px solid var(--border); }
-    .app-col { padding: 18px 16px 20px; }
-    .kv > div { grid-template-columns: 1fr; gap: 2px; }
+    .vs-form { grid-template-columns: minmax(0,1fr) minmax(0,1fr); }
+    .vs-form .f-platform, .vs-form > [role="radiogroup"] { grid-column: 1 / -1; }
+    details.more[open] .more-grid { grid-template-columns: 1fr; }
+    .result { padding: 20px 18px; }
+    .steps li { grid-template-columns: 28px 1fr; }
+    .steps .v { grid-column: 2; text-align: left; }
   }
 </style>
 </head>
@@ -140,41 +129,41 @@
       <span></span>
       <p class="lede">
         <a class="back" href="../">← All tools</a><br>
-        A client needs the video under 25 MB, or 10, or 100. Enter the length, the limit and the picture size:
-        you get the exact Media Encoder and After Effects settings that fit, with the least quality loss.
-        Runs in your browser; nothing is uploaded.
+        Need a video under 25 MB, or 10, or 100? Fill in four fields and get the few settings to change
+        in Media Encoder or After Effects. Runs in your browser; nothing is uploaded.
       </p>
     </div>
 
-    <div class="vs">
-      <form id="vs-form" novalidate>
-        <div class="field">
+    <div class="vs-wrap">
+      <form id="vs-form" class="vs-form" novalidate>
+        <div class="field f-platform">
           <label class="f" for="vs-platform">Where it goes</label>
           <select id="vs-platform"></select>
         </div>
         <div class="field" id="vs-target-wrap" hidden>
-          <label class="f" for="vs-target">Size limit (MB)</label>
+          <label class="f" for="vs-target">Limit (MB)</label>
           <input type="text" inputmode="decimal" id="vs-target" value="50" autocomplete="off">
         </div>
         <div class="field">
           <label class="f" for="vs-duration">Duration</label>
-          <input type="text" inputmode="decimal" id="vs-duration" value="1:00" autocomplete="off" aria-describedby="vs-duration-hint">
-          <span class="hint" id="vs-duration-hint">Seconds (90) or minutes:seconds (1:30).</span>
+          <input type="text" inputmode="decimal" id="vs-duration" value="1:00" autocomplete="off" placeholder="1:30">
         </div>
         <div class="field">
-          <label class="f" for="vs-size-preset">Export size (px)</label>
+          <label class="f" for="vs-size-preset">Size</label>
           <select id="vs-size-preset">
-            <option value="">Custom</option>
-            <option value="3840x2160">3840 × 2160 · 4K 16:9</option>
-            <option value="2560x1440">2560 × 1440 · 1440p</option>
-            <option value="1920x1080" selected>1920 × 1080 · HD 16:9</option>
-            <option value="1080x1920">1080 × 1920 · 9:16 vertical</option>
-            <option value="1080x1350">1080 × 1350 · 4:5</option>
-            <option value="1080x1080">1080 × 1080 · 1:1</option>
-            <option value="1280x720">1280 × 720 · 720p</option>
-            <option value="720x1280">720 × 1280 · 9:16 small</option>
-            <option value="854x480">854 × 480 · 480p</option>
+            <option value="3840x2160">3840 × 2160</option>
+            <option value="2560x1440">2560 × 1440</option>
+            <option value="1920x1080" selected>1920 × 1080</option>
+            <option value="1080x1920">1080 × 1920 (9:16)</option>
+            <option value="1080x1350">1080 × 1350 (4:5)</option>
+            <option value="1080x1080">1080 × 1080 (1:1)</option>
+            <option value="1280x720">1280 × 720</option>
+            <option value="720x1280">720 × 1280 (9:16)</option>
+            <option value="854x480">854 × 480</option>
+            <option value="">Other…</option>
           </select>
+        </div>
+        <div class="field wide" id="vs-custom-size" hidden>
           <div class="pair">
             <input type="number" id="vs-width" value="1920" min="16" max="8192" step="2" aria-label="Width in pixels">
             <span aria-hidden="true">×</span>
@@ -195,52 +184,47 @@
             <option value="60">60</option>
           </select>
         </div>
-        <fieldset>
-          <legend>Audio</legend>
+        <div class="field" role="radiogroup" aria-labelledby="vs-audio-l">
+          <span class="f" id="vs-audio-l">Audio</span>
           <div class="seg">
             <label><input type="radio" name="audio" value="stereo" checked><span>Stereo</span></label>
             <label><input type="radio" name="audio" value="mono"><span>Mono</span></label>
-            <label><input type="radio" name="audio" value="none"><span>No audio</span></label>
+            <label><input type="radio" name="audio" value="none"><span>None</span></label>
           </div>
         </fieldset>
-        <div class="field">
-          <label class="f" for="vs-content">What's in the picture</label>
-          <select id="vs-content"></select>
-          <span class="hint">Flat shapes and type need far fewer bits than grain or fast footage.</span>
-        </div>
-        <fieldset>
-          <legend>Codec</legend>
-          <div class="seg">
-            <label><input type="radio" name="codec" value="h264" checked><span>H.264 · plays everywhere</span></label>
-            <label><input type="radio" name="codec" value="hevc"><span>HEVC · smaller</span></label>
+        <details class="more">
+          <summary>More options</summary>
+          <div class="more-grid">
+            <div class="field">
+              <label class="f" for="vs-content">What's in the picture</label>
+              <select id="vs-content"></select>
+            </div>
+            <div class="field" role="radiogroup" aria-labelledby="vs-codec-l">
+              <span class="f" id="vs-codec-l">Codec</span>
+              <div class="seg">
+                <label><input type="radio" name="codec" value="h264" checked><span>H.264</span></label>
+                <label><input type="radio" name="codec" value="hevc"><span>HEVC</span></label>
+              </div>
+            </div>
           </div>
-        </fieldset>
+        </details>
       </form>
 
       <div class="vs-out" id="vs-out" aria-live="polite"></div>
     </div>
 
-    <div class="notes">
-      <div>
-        <h2>Check the result</h2>
+    <details class="how">
+      <summary>How it works · limits and sources</summary>
+      <div class="how-body">
+        <h2>How it works</h2>
         <ul>
-          <li>Look at the size in bytes, not the rounded MB. macOS Finder counts 1 MB = 1,000,000 bytes; Windows Explorer shows MiB (1,048,576 bytes) labelled "MB". The calculator uses the smaller one, so it fits both.</li>
-          <li>Over the limit? Lower the Target Bitrate by 5% and export again.</li>
-          <li>Always encode from the master (ProRes, the AE comp, the original file), never from an already compressed copy.</li>
+          <li>File size = bitrate × time. The calculator keeps 5% free (10% in After Effects, which encodes in one pass).</li>
+          <li>1 MB = 1,000,000 bytes, the smaller unit, so the file fits on Mac and Windows. Check the size in bytes.</li>
+          <li>Too big? Lower the Target Bitrate by 5% and export again. Always encode from the master, never from a compressed copy.</li>
+          <li>The same bitrate looks worse at a bigger size or a higher frame rate. When the budget is tight, a smaller size looks better than blocky full HD.</li>
         </ul>
-      </div>
-      <div>
-        <h2>Why these settings</h2>
-        <ul>
-          <li>File size is bitrate × time. VBR 2 pass reads the whole video first, then spends the bits where the motion is, and lands close to the target.</li>
-          <li>Quality is judged by bits per pixel: the same bitrate looks worse at a bigger size or a higher frame rate. When the budget is tight, a smaller size or half the frame rate looks better than blocky full HD.</li>
-          <li>When the limit leaves plenty of room, the bitrate stops where extra bits stop showing.</li>
-        </ul>
-      </div>
-      <div class="src">
-        <h2>Limits used</h2>
-        <p>Checked 17 Dec 2026. Platforms change these; check before a big delivery.</p>
-        <ul>
+        <h2>Limits used · checked 17 Dec 2026</h2>
+        <ul class="src">
           <li>Gmail 25 MB: <a href="https://support.google.com/mail/answer/6584" target="_blank" rel="noopener">Google</a></li>
           <li>Outlook.com 20 MB, Exchange default 10 MB: <a href="https://support.microsoft.com/kb/2222370" target="_blank" rel="noopener">Microsoft</a></li>
           <li>Discord 20 MB free, 50 MB Nitro Basic: <a href="https://support.discord.com/hc/en-us/articles/25444343291031" target="_blank" rel="noopener">Discord</a></li>
@@ -252,7 +236,7 @@
           <li>Field names: <a href="https://helpx.adobe.com/media-encoder/desktop/encoding-and-exporting/export-settings-reference.html" target="_blank" rel="noopener">Adobe Media Encoder</a></li>
         </ul>
       </div>
-    </div>
+    </details>
   </div>
 </main>
 
