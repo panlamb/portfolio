@@ -24,6 +24,7 @@
   .vs-form { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr) minmax(0,1fr); gap: 16px 20px; align-items: end; }
   .vs-form .field { display: grid; gap: 6px; min-width: 0; }
   .vs-form .wide, .vs-form .grp { grid-column: 1 / -1; }
+  .vs-form .grp-hint { margin-top: -10px; max-width: 80ch; }
   .vs-form .grp { font-family: var(--display); font-weight: var(--display-weight); font-size: 20px; letter-spacing: var(--display-tighten); color: var(--paper); margin-top: 8px; }
   .vs-form [hidden] { display: none; }
   .vs-form .f { font-family: var(--mono); font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: .08em; padding: 0; }
@@ -139,6 +140,7 @@
     <div class="vs-wrap">
       <form id="vs-form" class="vs-form" novalidate>
         <h2 class="grp">1 · Your video</h2>
+        <p class="hint wide grp-hint">No need for its current size in MB. Media Encoder doesn't squeeze the old file: it decodes it to frames and writes a new one. The new size is only bitrate × duration.</p>
         <div class="field f-duration">
           <label class="f" for="vs-duration">Duration</label>
           <input type="text" inputmode="decimal" id="vs-duration" value="1:00" autocomplete="off" placeholder="1:30">
@@ -222,6 +224,7 @@
       <div class="how-body">
         <h2>How it works</h2>
         <ul>
+          <li>Your file's current size doesn't matter: the encoder decodes the video to frames and builds a new file. Exception: if it is already under the limit, you don't need to export at all.</li>
           <li>File size = bitrate × time. The calculator keeps 5% free (10% in After Effects, which encodes in one pass).</li>
           <li>1 MB = 1,000,000 bytes, the smaller unit, so the file fits on Mac and Windows. Check the size in bytes.</li>
           <li>Too big? Lower the Target Bitrate by 5% and export again. Always encode from the master, never from a compressed copy.</li>
