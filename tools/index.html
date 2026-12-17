@@ -75,6 +75,23 @@
     .tool .n { padding-top: 0; }
     .tool .actions { align-items: flex-start; flex-direction: row; flex-wrap: wrap; }
   }
+  /* Categories (17 Dec 2026): chips reuse the main site's .filters look; links work without JS */
+  .tool-filters { margin: 0 0 8px; scroll-margin-top: 80px; }
+  .tool-filters a { color: var(--muted); padding: 8px 0; position: relative; text-decoration: none; transition: color .25s var(--ease); }
+  .tool-filters a sup { font-size: 9px; margin-left: 4px; color: var(--muted); vertical-align: super; }
+  .tool-filters a::after { content: ""; position: absolute; left: 0; right: 0; bottom: 2px; height: 1px; background: var(--accent); transform: scaleX(0); transform-origin: left; transition: transform .5s var(--ease); }
+  .tool-filters a:hover { color: var(--paper); }
+  .tool-filters a.on { color: var(--paper); }
+  .tool-filters a.on::after { transform: none; }
+  .tool-group { margin-top: 48px; scroll-margin-top: 80px; }
+  .tool-group[hidden] { display: none; }
+  .group-head { margin: 0; font: 500 12px/1.3 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--paper); }
+  .group-head sup { font-size: 9px; margin-left: 6px; color: var(--muted); vertical-align: super; }
+  .group-line { margin: 6px 0 18px; font-family: var(--mono); font-size: 13px; line-height: 1.6; color: var(--muted); max-width: 80ch; }
+  .tool-group .webtool { margin-bottom: 0; }
+  .tool > * { min-width: 0; }
+  .tool h3 { overflow-wrap: anywhere; }
+  @media (prefers-reduced-motion: reduce) { .tool-filters a, .tool-filters a::after { transition: none; } }
 </style>
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../favicon-32.png" sizes="32x32" type="image/png">
@@ -128,18 +145,34 @@
       Add the script version, your After Effects / Illustrator version and Windows or Mac. I read every one.
     </p>
 
-    <div class="webtool" id="video-size">
-      <video class="vid" src="videos/video-size.mp4" poster="videos/video-size.jpg"
-             autoplay muted loop playsinline controls preload="metadata"
-             aria-label="Video size calculator in 15 seconds: a guessed bitrate is too big, the calculator's bitrate fits first try"></video>
-      <div>
-        <h3>Video size calculator<span class="app">Web tool · new</span></h3>
-        <p>Need a video under 25 MB for email, or 20 MB for Discord? Get the exact Media Encoder and After Effects settings that fit, with the least quality loss.</p>
-      </div>
-      <a class="btn" href="video-size/" data-goatcounter-click="video-size-open" data-goatcounter-title="Open Video size calculator">Open the calculator</a>
-    </div>
+    <nav class="filters tool-filters" id="tools-list" aria-label="Tool categories">
+      <a class="on" href="#tools-list" data-cat="all" aria-current="true" data-goatcounter-click="tools-filter-all" data-goatcounter-title="Tools filter: All">All <sup>10</sup></a>
+      <a href="#cat-web" data-cat="web" data-goatcounter-click="tools-filter-web" data-goatcounter-title="Tools filter: Web tools">Web tools <sup>01</sup></a>
+      <a href="#cat-illustrator-to-ae" data-cat="illustrator-to-ae" data-goatcounter-click="tools-filter-illustrator-to-ae" data-goatcounter-title="Tools filter: Illustrator → After Effects">Illustrator → After Effects <sup>02</sup></a>
+      <a href="#cat-project-speed" data-cat="project-speed" data-goatcounter-click="tools-filter-project-speed" data-goatcounter-title="Tools filter: Project and speed">Project &amp; speed <sup>03</sup></a>
+      <a href="#cat-social-formats" data-cat="social-formats" data-goatcounter-click="tools-filter-social-formats" data-goatcounter-title="Tools filter: Social formats">Social formats <sup>02</sup></a>
+      <a href="#cat-text-audio" data-cat="text-audio" data-goatcounter-click="tools-filter-text-audio" data-goatcounter-title="Tools filter: Text and audio">Text &amp; audio <sup>02</sup></a>
+    </nav>
 
-    <ul class="tools">
+    <section class="tool-group" id="cat-web" aria-labelledby="cat-web-h">
+      <h2 class="group-head" id="cat-web-h">Web tools<sup>01</sup></h2>
+      <p class="group-line">Runs in your browser, nothing to install.</p>
+      <div class="webtool" id="video-size">
+        <video class="vid" src="videos/video-size.mp4" poster="videos/video-size.jpg"
+               autoplay muted loop playsinline controls preload="metadata"
+               aria-label="Video size calculator in 15 seconds: a guessed bitrate is too big, the calculator's bitrate fits first try"></video>
+        <div>
+          <h3>Video size calculator<span class="app">Web tool · new</span></h3>
+          <p>Need a video under 25 MB for email, or 20 MB for Discord? Get the exact Media Encoder and After Effects settings that fit, with the least quality loss.</p>
+        </div>
+        <a class="btn" href="video-size/" data-goatcounter-click="video-size-open" data-goatcounter-title="Open Video size calculator">Open the calculator</a>
+      </div>
+    </section>
+
+    <section class="tool-group" id="cat-illustrator-to-ae" aria-labelledby="cat-illustrator-to-ae-h">
+      <h2 class="group-head" id="cat-illustrator-to-ae-h">Illustrator → After Effects<sup>02</sup></h2>
+      <p class="group-line">Split artboards in Illustrator, rebuild them as a clean comp in After Effects.</p>
+      <ul class="tools">
 
       <li class="tool has-video" id="ai-to-ae-prep">
         <span class="n">01</span>
@@ -196,60 +229,16 @@
         </div>
       </li>
 
-      <li class="tool has-video" id="change-text">
-        <span class="n">03</span>
-        <video class="vid" src="videos/change-text.mp4" poster="videos/change-text.jpg"
-               autoplay muted loop playsinline controls preload="metadata"
-               aria-label="ChangeText in 15 seconds: a new brand font, comp by comp by hand, then all three comps with one Apply"></video>
-        <div>
-          <h3>ChangeText<span class="app">After Effects</span><span class="new">New release · v2.1</span></h3>
-          <p>"Can we try another font?" Dozens of text layers in several comps, some keyframed, some locked, some inside
-             precomps. Tick what changes, press Apply once. Everything you did not tick stays as it is on each layer.</p>
-          <div class="meta">v2.1 · After Effects panel · tested in After Effects 2027 on macOS, ExtendScript also runs on Windows</div>
-          <div class="changes-title">What one Apply does</div>
-          <ul class="changes">
-            <li><b>Only the ticked properties:</b> font, size, fill, stroke, tracking, leading, alignment, scale, baseline shift, caps, faux styles.</li>
-            <li><b>Where you point it:</b> selected layers, the whole comp, or the comps selected in the Project panel, with precomps if you want.</li>
-            <li><b>Animated text too:</b> every Source Text keyframe gets the change, or leave keyframed layers untouched.</li>
-            <li><b>Copy a style:</b> "Pick from selected" reads it from one layer, you choose what to carry over. One Undo.</li>
-          </ul>
-        </div>
-        <div class="actions">
-          <a class="btn" href="downloads/ChangeText_v2.1.zip" download data-goatcounter-click="download-change-text" data-goatcounter-title="Download ChangeText v2.1">Download .zip</a>
-          <a class="btn ghost" href="guides/ChangeText_GUIDE.txt" data-goatcounter-click="guide-change-text" data-goatcounter-title="Guide ChangeText">Read the guide</a>
-          <a class="btn ghost" href="https://github.com/panlamb/ae-scriptui-utilities/blob/main/ChangeText.jsx" target="_blank" rel="noopener" data-goatcounter-click="source-change-text" data-goatcounter-title="Source ChangeText.jsx on GitHub">Source on GitHub ↗</a>
-          <a class="upd-link" href="#updates" data-goatcounter-click="newsletter-jump" data-goatcounter-title="Newsletter: jump from a tool row">Monthly update by email ↓</a>
-        </div>
-      </li>
+      </ul>
+    </section>
 
-      <li class="tool has-video" id="audio-fade">
-        <span class="n">04</span>
-        <video class="vid" src="videos/audio-fade.mp4" poster="videos/audio-fade.jpg"
-               autoplay muted loop playsinline controls preload="metadata"
-               aria-label="AudioFade in 15 seconds: the music stops on a hard cut at the end of the comp, one click, it fades to silence on the last frame"></video>
-        <div>
-          <h3>AudioFade<span class="app">After Effects</span><span class="new">New release · v1.0</span></h3>
-          <p>The comp ends, the music doesn't, and the render stops on a hard cut. Select the audio layer, pick a duration,
-             press Fade Out: silence lands on the last frame of the comp, starting from the level you already set.</p>
-          <div class="meta">v1.0 · After Effects panel · tested in After Effects, ExtendScript runs on Windows and macOS</div>
-          <div class="changes-title">What one click does</div>
-          <ul class="changes">
-            <li><b>Fade In, Fade Out, or both:</b> from silence on the first frame, to silence on the last. Or to the work area.</li>
-            <li><b>Curves that sound right:</b> Natural (even to the ear, the default), S-Curve, Equal Power or Linear dB.</li>
-            <li><b>Respects your mix:</b> starts from the level already on the layer, keyframes included. Several layers at once.</li>
-            <li><b>Same in preview and render:</b> the curve is written as frame-snapped Audio Levels keyframes. One Undo.</li>
-          </ul>
-        </div>
-        <div class="actions">
-          <a class="btn" href="downloads/AudioFade_v1.0.zip" download data-goatcounter-click="download-audio-fade" data-goatcounter-title="Download AudioFade v1.0">Download .zip</a>
-          <a class="btn ghost" href="guides/AudioFade_GUIDE.txt" data-goatcounter-click="guide-audio-fade" data-goatcounter-title="Guide AudioFade">Read the guide</a>
-          <a class="btn ghost" href="https://github.com/panlamb/ae-scriptui-utilities/blob/main/AudioFade.jsx" target="_blank" rel="noopener" data-goatcounter-click="source-audio-fade" data-goatcounter-title="Source AudioFade.jsx on GitHub">Source on GitHub ↗</a>
-          <a class="upd-link" href="#updates" data-goatcounter-click="newsletter-jump" data-goatcounter-title="Newsletter: jump from a tool row">Monthly update by email ↓</a>
-        </div>
-      </li>
+    <section class="tool-group" id="cat-project-speed" aria-labelledby="cat-project-speed-h">
+      <h2 class="group-head" id="cat-project-speed-h">Project &amp; speed<sup>03</sup></h2>
+      <p class="group-line">Lighter comps, faster previews, a tidy project.</p>
+      <ul class="tools">
 
       <li class="tool has-video" id="precompkit">
-        <span class="n">05</span>
+        <span class="n">03</span>
         <video class="vid" src="videos/precompkit.mp4" poster="videos/precompkit.jpg"
                autoplay muted loop playsinline controls preload="metadata"
                aria-label="PrecompKit in 16 seconds: precomposing by hand loses the moon's parent and it jumps; PrecompKit finds safe groups, makes them, and the picture stays the same"></video>
@@ -274,6 +263,32 @@
           <a class="upd-link" href="#updates" data-goatcounter-click="newsletter-jump" data-goatcounter-title="Newsletter: jump from a tool row">Monthly update by email ↓</a>
         </div>
       </li>
+
+      <li class="tool is-soon" id="smart-proxy-analyzer">
+        <span class="n">04</span>
+        <div>
+          <h3>SmartProxyAnalyzer<span class="app">After Effects</span></h3>
+          <p>Finds the pre-comps that slow your project down, renders them as proxies in the background while you keep working, and tells you when one is out of date.</p>
+        </div>
+        <div class="actions"><span class="soon">Coming soon</span></div>
+      </li>
+
+      <li class="tool is-soon" id="material-organizer">
+        <span class="n">05</span>
+        <div>
+          <h3>MaterialOrganizer<span class="app">After Effects</span></h3>
+          <p>Turns a messy Project panel into numbered folders in one click, keeps your final comps safe, and lists what is unused or missing.</p>
+        </div>
+        <div class="actions"><span class="soon">Coming soon</span></div>
+      </li>
+
+      </ul>
+    </section>
+
+    <section class="tool-group" id="cat-social-formats" aria-labelledby="cat-social-formats-h">
+      <h2 class="group-head" id="cat-social-formats-h">Social formats<sup>02</sup></h2>
+      <p class="group-line">One design in every format, checked against the platform buttons.</p>
+      <ul class="tools">
 
       <li class="tool has-video" id="social-formats-pro">
         <span class="n">06</span>
@@ -329,16 +344,68 @@
         </div>
       </li>
 
-      <li class="tool is-soon" id="smart-proxy-analyzer">
+      </ul>
+    </section>
+
+    <section class="tool-group" id="cat-text-audio" aria-labelledby="cat-text-audio-h">
+      <h2 class="group-head" id="cat-text-audio-h">Text &amp; audio<sup>02</sup></h2>
+      <p class="group-line">Change text styles and fade sound across many layers at once.</p>
+      <ul class="tools">
+
+      <li class="tool has-video" id="change-text">
         <span class="n">08</span>
+        <video class="vid" src="videos/change-text.mp4" poster="videos/change-text.jpg"
+               autoplay muted loop playsinline controls preload="metadata"
+               aria-label="ChangeText in 15 seconds: a new brand font, comp by comp by hand, then all three comps with one Apply"></video>
         <div>
-          <h3>SmartProxyAnalyzer<span class="app">After Effects</span></h3>
-          <p>Finds the pre-comps that slow your project down, renders them as proxies in the background while you keep working, and tells you when one is out of date.</p>
+          <h3>ChangeText<span class="app">After Effects</span><span class="new">New release · v2.1</span></h3>
+          <p>"Can we try another font?" Dozens of text layers in several comps, some keyframed, some locked, some inside
+             precomps. Tick what changes, press Apply once. Everything you did not tick stays as it is on each layer.</p>
+          <div class="meta">v2.1 · After Effects panel · tested in After Effects 2027 on macOS, ExtendScript also runs on Windows</div>
+          <div class="changes-title">What one Apply does</div>
+          <ul class="changes">
+            <li><b>Only the ticked properties:</b> font, size, fill, stroke, tracking, leading, alignment, scale, baseline shift, caps, faux styles.</li>
+            <li><b>Where you point it:</b> selected layers, the whole comp, or the comps selected in the Project panel, with precomps if you want.</li>
+            <li><b>Animated text too:</b> every Source Text keyframe gets the change, or leave keyframed layers untouched.</li>
+            <li><b>Copy a style:</b> "Pick from selected" reads it from one layer, you choose what to carry over. One Undo.</li>
+          </ul>
         </div>
-        <div class="actions"><span class="soon">Coming soon</span></div>
+        <div class="actions">
+          <a class="btn" href="downloads/ChangeText_v2.1.zip" download data-goatcounter-click="download-change-text" data-goatcounter-title="Download ChangeText v2.1">Download .zip</a>
+          <a class="btn ghost" href="guides/ChangeText_GUIDE.txt" data-goatcounter-click="guide-change-text" data-goatcounter-title="Guide ChangeText">Read the guide</a>
+          <a class="btn ghost" href="https://github.com/panlamb/ae-scriptui-utilities/blob/main/ChangeText.jsx" target="_blank" rel="noopener" data-goatcounter-click="source-change-text" data-goatcounter-title="Source ChangeText.jsx on GitHub">Source on GitHub ↗</a>
+          <a class="upd-link" href="#updates" data-goatcounter-click="newsletter-jump" data-goatcounter-title="Newsletter: jump from a tool row">Monthly update by email ↓</a>
+        </div>
       </li>
 
-    </ul>
+      <li class="tool has-video" id="audio-fade">
+        <span class="n">09</span>
+        <video class="vid" src="videos/audio-fade.mp4" poster="videos/audio-fade.jpg"
+               autoplay muted loop playsinline controls preload="metadata"
+               aria-label="AudioFade in 15 seconds: the music stops on a hard cut at the end of the comp, one click, it fades to silence on the last frame"></video>
+        <div>
+          <h3>AudioFade<span class="app">After Effects</span><span class="new">New release · v1.0</span></h3>
+          <p>The comp ends, the music doesn't, and the render stops on a hard cut. Select the audio layer, pick a duration,
+             press Fade Out: silence lands on the last frame of the comp, starting from the level you already set.</p>
+          <div class="meta">v1.0 · After Effects panel · tested in After Effects, ExtendScript runs on Windows and macOS</div>
+          <div class="changes-title">What one click does</div>
+          <ul class="changes">
+            <li><b>Fade In, Fade Out, or both:</b> from silence on the first frame, to silence on the last. Or to the work area.</li>
+            <li><b>Curves that sound right:</b> Natural (even to the ear, the default), S-Curve, Equal Power or Linear dB.</li>
+            <li><b>Respects your mix:</b> starts from the level already on the layer, keyframes included. Several layers at once.</li>
+            <li><b>Same in preview and render:</b> the curve is written as frame-snapped Audio Levels keyframes. One Undo.</li>
+          </ul>
+        </div>
+        <div class="actions">
+          <a class="btn" href="downloads/AudioFade_v1.0.zip" download data-goatcounter-click="download-audio-fade" data-goatcounter-title="Download AudioFade v1.0">Download .zip</a>
+          <a class="btn ghost" href="guides/AudioFade_GUIDE.txt" data-goatcounter-click="guide-audio-fade" data-goatcounter-title="Guide AudioFade">Read the guide</a>
+          <a class="btn ghost" href="https://github.com/panlamb/ae-scriptui-utilities/blob/main/AudioFade.jsx" target="_blank" rel="noopener" data-goatcounter-click="source-audio-fade" data-goatcounter-title="Source AudioFade.jsx on GitHub">Source on GitHub ↗</a>
+          <a class="upd-link" href="#updates" data-goatcounter-click="newsletter-jump" data-goatcounter-title="Newsletter: jump from a tool row">Monthly update by email ↓</a>
+        </div>
+      </li>
+
+      </ul>
+    </section>
 
     <!-- Newsletter (optional, monthly). Brevo form "Tools page" -> list "Tools updates", double opt-in.
          The action URL comes from Brevo: Forms > Tools page > Share > Embed > "Simple HTML".
@@ -411,6 +478,38 @@
       if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path: 'newsletter-signup', title: 'Newsletter: form sent', event: true });
       setTimeout(() => { form.reset(); }, 300);
     });
+  })();
+  // Tool categories: chips filter the groups; #cat-… in the address opens one group; row links (#precompkit…) show all.
+  (function () {
+    const nav = document.getElementById('tools-list');
+    if (!nav) return;
+    const chips = [...nav.querySelectorAll('a[data-cat]')];
+    const groups = [...document.querySelectorAll('.tool-group')];
+    function show(cat) {
+      groups.forEach((g) => { g.hidden = cat !== 'all' && g.id !== 'cat-' + cat; });
+      chips.forEach((c) => {
+        const on = c.dataset.cat === cat;
+        c.classList.toggle('on', on);
+        if (on) c.setAttribute('aria-current', 'true'); else c.removeAttribute('aria-current');
+      });
+    }
+    nav.addEventListener('click', (e) => {
+      const a = e.target.closest('a[data-cat]');
+      if (!a) return;
+      e.preventDefault();
+      show(a.dataset.cat);
+      history.replaceState(null, '', a.dataset.cat === 'all' ? location.pathname + location.search : '#cat-' + a.dataset.cat);
+      if (nav.getBoundingClientRect().top < 0) {
+        const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+        nav.scrollIntoView({ behavior: still ? 'auto' : 'smooth', block: 'start' });
+      }
+    });
+    function fromHash() {
+      const m = /^#cat-(.+)$/.exec(location.hash);
+      show(m && chips.some((c) => c.dataset.cat === m[1]) ? m[1] : 'all');
+    }
+    window.addEventListener('hashchange', fromHash);
+    fromHash();
   })();
 </script>
 <!-- Visit + download counter: GoatCounter, no cookies, no personal data -->
