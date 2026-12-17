@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Video size calculator: fit a video under any MB limit · Panos Lambrakis</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Free calculator: enter duration, size limit, resolution and audio, get the exact Adobe Media Encoder and After Effects H.264/HEVC settings that fit the file with the least quality loss.">
+<link rel="canonical" href="https://panlamb.github.io/portfolio/tools/video-size/">
+<meta property="og:title" content="Video size calculator: fit a video under any MB limit">
+<meta property="og:description" content="Exact Media Encoder and After Effects settings for a target file size: bitrate, 2-pass, profile, level, keyframes, audio.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://panlamb.github.io/portfolio/tools/video-size/">
+<meta property="og:image" content="https://panlamb.github.io/portfolio/og-image.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link href="https://fonts.googleapis.com/css2?family=Varela+Round&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../style.css">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../favicon-32.png" sizes="32x32" type="image/png">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Video size calculator","url":"https://panlamb.github.io/portfolio/tools/video-size/","applicationCategory":"MultimediaApplication","operatingSystem":"Any (runs in the browser)","offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"author":{"@type":"Person","name":"Panos Lambrakis","url":"https://panlamb.github.io/portfolio/"}}
+</script>
+<style>
+  .vs-wrap { max-width: 920px; border-top: 1px solid var(--border); padding-top: 32px; }
+  .vs-form { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr) minmax(0,1fr); gap: 16px 20px; align-items: end; }
+  .vs-form .field { display: grid; gap: 6px; min-width: 0; }
+  .vs-form .wide, .vs-form .grp { grid-column: 1 / -1; }
+  .vs-form .grp-hint { margin-top: -10px; max-width: 80ch; }
+  .vs-form .grp { font-family: var(--display); font-weight: var(--display-weight); font-size: 20px; letter-spacing: var(--display-tighten); color: var(--paper); margin-top: 8px; }
+  .vs-form [hidden] { display: none; }
+  .vs-form .f { font-family: var(--mono); font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: .08em; padding: 0; }
+  .vs-form fieldset { border: 0; min-width: 0; }
+  .vs-form input[type="text"], .vs-form input[type="number"], .vs-form select {
+    width: 100%; min-width: 0; font-family: var(--mono); font-size: 15px; padding: 10px 12px; color: var(--paper);
+    background: var(--surface); border: 1px solid var(--border); border-radius: 0; }
+  .vs-form select { appearance: none; background-image: linear-gradient(45deg, transparent 50%, var(--muted) 50%), linear-gradient(135deg, var(--muted) 50%, transparent 50%);
+    background-position: calc(100% - 18px) 50%, calc(100% - 13px) 50%; background-size: 5px 5px; background-repeat: no-repeat; padding-right: 34px; }
+  .vs-form input:focus-visible, .vs-form select:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+  .pair { display: grid; grid-template-columns: 1fr auto 1fr; gap: 8px; align-items: center; }
+  .pair span { color: var(--muted); font-family: var(--mono); }
+  .seg { display: flex; flex-wrap: wrap; }
+  .seg label { position: relative; }
+  .seg input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+  .seg span { display: block; font-family: var(--mono); font-size: 13px; padding: 10px 14px; border: 1px solid var(--border); margin: 0 -1px -1px 0; color: var(--paper); cursor: pointer; }
+  .seg input:checked + span { background: var(--accent); color: var(--bg); border-color: var(--accent); }
+  .seg input:focus-visible + span { outline: 2px solid var(--accent); outline-offset: 2px; }
+  details.more { grid-column: 1 / -1; }
+  details.more summary, details.how summary { font-family: var(--mono); font-size: 13px; color: var(--accent); cursor: pointer; width: max-content; max-width: 100%; }
+  details.more[open] .more-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 20px; margin-top: 14px; }
+  .hint { font-family: var(--mono); font-size: 12px; color: var(--muted); line-height: 1.5; }
+
+  .vs-out { margin-top: 36px; scroll-margin-top: 88px; }
+  .result { border: 1px solid var(--border); background: var(--surface); padding: 26px 28px; }
+  .result .k { font-family: var(--mono); font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: .08em; }
+  .result .main { font-family: var(--display); font-weight: var(--display-weight); font-size: clamp(34px, 5vw, 56px); letter-spacing: var(--display-tighten); color: var(--accent); line-height: 1.05; margin-top: 6px; }
+  .result .main small { font-size: .45em; color: var(--paper); margin-left: 6px; }
+  .result .line { margin-top: 12px; font-size: 16px; line-height: 1.5; color: var(--paper); }
+  .result .line b { color: var(--accent); font-weight: 400; }
+  .g-poor, .g-bad { color: #E0876A !important; }
+  .msg { margin-top: 14px; font-size: 15px; line-height: 1.5; color: var(--paper); padding-left: 14px; border-left: 2px solid var(--accent); }
+  .msg.warn, .msg.err { border-left-color: #E0876A; }
+  .apply { font-family: var(--mono); font-size: 12px; color: var(--accent); border: 1px solid var(--accent); padding: 3px 8px; margin-left: 6px; }
+  .apply:hover { background: var(--accent); color: var(--bg); }
+
+  .app-tabs { display: flex; margin-top: 32px; border-bottom: 1px solid var(--border); }
+  .app-tabs button { font-family: var(--mono); font-size: 14px; padding: 12px 18px; color: var(--muted); border-bottom: 2px solid transparent; margin-bottom: -1px; }
+  .app-tabs button[aria-selected="true"] { color: var(--paper); border-bottom-color: var(--accent); }
+  .steps { list-style: none; counter-reset: s; margin-top: 18px; }
+  .steps li { counter-increment: s; display: grid; grid-template-columns: 34px 1fr auto; gap: 4px 12px; align-items: baseline; padding: 11px 0; border-bottom: 1px solid var(--border); }
+  .steps li::before { content: counter(s, decimal-leading-zero); font-family: var(--mono); font-size: 12px; color: var(--muted); }
+  .steps .n { font-size: 15px; color: var(--paper); }
+  .steps .n em { font-style: normal; color: var(--muted); font-family: var(--mono); font-size: 12px; display: block; margin-top: 2px; }
+  .steps .v { font-family: var(--mono); font-size: 15px; color: var(--accent); text-align: right; }
+  .rest { font-family: var(--mono); font-size: 12px; color: var(--muted); margin-top: 12px; line-height: 1.6; }
+  .copy-row { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; margin-top: 22px; }
+  .btn { display: inline-block; font-family: var(--mono); font-size: 13px; padding: 10px 16px; border: 1px solid var(--accent); color: var(--bg); background: var(--accent); white-space: nowrap; cursor: pointer; }
+  .copy-row .hint { margin: 0; }
+
+  details.how { margin-top: 48px; border-top: 1px solid var(--border); padding-top: 20px; max-width: 920px; }
+  .how-body { display: grid; gap: 8px; margin-top: 14px; }
+  .how-body h2 { font-family: var(--mono); font-size: 12px; font-weight: 500; color: var(--muted); text-transform: uppercase; letter-spacing: .08em; margin-top: 14px; }
+  .how-body li { color: var(--paper); opacity: .82; line-height: 1.55; font-size: 15px; margin: 4px 0 0 18px; list-style: disc; }
+  .how-body .src li { font-family: var(--mono); font-size: 12px; opacity: 1; color: var(--muted); }
+  .how-body a { color: var(--accent); border-bottom: 1px solid currentColor; }
+  .back { font-family: var(--mono); font-size: 13px; color: var(--accent); }
+
+  @media (max-width: 720px) {
+    .vs-form { grid-template-columns: minmax(0,1fr) minmax(0,1fr); }
+    .vs-form .f-platform, .vs-form > [role="radiogroup"] { grid-column: 1 / -1; }
+    .vs-form .f-duration { grid-column: 1 / -1; }
+    details.more[open] .more-grid { grid-template-columns: 1fr; }
+    .result { padding: 20px 18px; }
+    .steps li { grid-template-columns: 28px 1fr; }
+    .steps .v { grid-column: 2; text-align: left; }
+  }
+</style>
+</head>
+<body>
+
+<header class="topnav">
+  <div class="container inner">
+    <a class="brand" href="../../#top" aria-label="Back to the portfolio">
+      <span class="brand-mark"></span>
+      <span><b>Panos Lambrakis</b><em>Motion Studio</em></span>
+    </a>
+    <nav class="nav-links" aria-label="Desktop navigation">
+      <a href="../../#work"><span class="num">01</span>Index</a>
+      <a href="../../#clients"><span class="num">02</span>Clients</a>
+      <a href="../../#info"><span class="num">03</span>Info</a>
+      <a href="../../#contact"><span class="num">04</span>Contact</a>
+      <a href="../" aria-current="page"><span class="num">05</span>Tools</a>
+    </nav>
+    <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Toggle mobile menu">Menu</button>
+    <div class="nav-meta">
+      <span>Athens, GR</span>
+      <span class="clock" id="clock">—:—:—</span>
+    </div>
+  </div>
+</header>
+
+<nav class="mobile-menu" id="mobile-menu" aria-label="Mobile navigation">
+  <a href="../../#work"><span class="num">01</span>Index</a>
+  <a href="../../#clients"><span class="num">02</span>Clients</a>
+  <a href="../../#info"><span class="num">03</span>Info</a>
+  <a href="../../#contact"><span class="num">04</span>Contact</a>
+  <a href="../"><span class="num">05</span>Tools</a>
+</nav>
+
+<main class="section" id="video-size">
+  <div class="container">
+    <div class="section-head">
+      <div class="label"><span class="num">05</span>Tools · Video size</div>
+      <span></span>
+      <p class="lede">
+        <a class="back" href="../">← All tools</a><br>
+        Need a video under 25 MB, or 10, or 100? Type the size, pick where it goes, and get the few settings to change
+        in Media Encoder or After Effects. Runs in your browser; nothing is uploaded.
+      </p>
+    </div>
+
+    <div class="vs-wrap">
+      <form id="vs-form" class="vs-form" novalidate>
+        <h2 class="grp">1 · Your video</h2>
+        <p class="hint wide grp-hint">No need for its current size in MB. Media Encoder doesn't squeeze the old file: it decodes it to frames and writes a new one. The new size is only bitrate × duration.</p>
+        <div class="field f-duration">
+          <label class="f" for="vs-duration">Duration</label>
+          <input type="text" inputmode="decimal" id="vs-duration" value="1:00" autocomplete="off" placeholder="1:30">
+        </div>
+        <div class="field">
+          <label class="f" for="vs-size-preset">Size</label>
+          <select id="vs-size-preset">
+            <option value="3840x2160">3840 × 2160</option>
+            <option value="2560x1440">2560 × 1440</option>
+            <option value="1920x1080" selected>1920 × 1080</option>
+            <option value="1080x1920">1080 × 1920 (9:16)</option>
+            <option value="1080x1350">1080 × 1350 (4:5)</option>
+            <option value="1080x1080">1080 × 1080 (1:1)</option>
+            <option value="1280x720">1280 × 720</option>
+            <option value="720x1280">720 × 1280 (9:16)</option>
+            <option value="854x480">854 × 480</option>
+            <option value="">Other…</option>
+          </select>
+        </div>
+        <div class="field">
+          <label class="f" for="vs-fps">Frame rate</label>
+          <select id="vs-fps">
+            <option value="23.976">23.976</option>
+            <option value="24">24</option>
+            <option value="25" selected>25</option>
+            <option value="29.97">29.97</option>
+            <option value="30">30</option>
+            <option value="48">48</option>
+            <option value="50">50</option>
+            <option value="59.94">59.94</option>
+            <option value="60">60</option>
+          </select>
+        </div>
+        <div class="field wide" id="vs-custom-size" hidden>
+          <div class="pair">
+            <input type="number" id="vs-width" value="1920" min="16" max="8192" step="2" aria-label="Width in pixels">
+            <span aria-hidden="true">×</span>
+            <input type="number" id="vs-height" value="1080" min="16" max="8192" step="2" aria-label="Height in pixels">
+          </div>
+        </div>
+        <div class="field" role="radiogroup" aria-labelledby="vs-audio-l">
+          <span class="f" id="vs-audio-l">Audio</span>
+          <div class="seg">
+            <label><input type="radio" name="audio" value="stereo" checked><span>Stereo</span></label>
+            <label><input type="radio" name="audio" value="mono"><span>Mono</span></label>
+            <label><input type="radio" name="audio" value="none"><span>None</span></label>
+          </div>
+        </div>
+        <h2 class="grp">2 · What you need</h2>
+        <div class="field f-platform">
+          <label class="f" for="vs-platform">Where it goes</label>
+          <select id="vs-platform"></select>
+        </div>
+        <div class="field" id="vs-target-wrap">
+          <label class="f" for="vs-target">Target size (MB)</label>
+          <input type="text" inputmode="decimal" id="vs-target" value="25" autocomplete="off" placeholder="e.g. 25">
+        </div>
+        <details class="more">
+          <summary>More options</summary>
+          <div class="more-grid">
+            <div class="field">
+              <label class="f" for="vs-content">What's in the picture</label>
+              <select id="vs-content"></select>
+            </div>
+            <div class="field" role="radiogroup" aria-labelledby="vs-codec-l">
+              <span class="f" id="vs-codec-l">Codec</span>
+              <div class="seg">
+                <label><input type="radio" name="codec" value="h264" checked><span>H.264</span></label>
+                <label><input type="radio" name="codec" value="hevc"><span>HEVC</span></label>
+              </div>
+            </div>
+          </div>
+        </details>
+      </form>
+
+      <div class="vs-out" id="vs-out" aria-live="polite"></div>
+    </div>
+
+    <details class="how">
+      <summary>How it works · limits and sources</summary>
+      <div class="how-body">
+        <h2>How it works</h2>
+        <ul>
+          <li>Your file's current size doesn't matter: the encoder decodes the video to frames and builds a new file. Exception: if it is already under the limit, you don't need to export at all.</li>
+          <li>File size = bitrate × time. The calculator keeps 5% free (10% in After Effects, which encodes in one pass).</li>
+          <li>1 MB = 1,000,000 bytes, the smaller unit, so the file fits on Mac and Windows. Check the size in bytes.</li>
+          <li>Too big? Lower the Target Bitrate by 5% and export again. Always encode from the master, never from a compressed copy.</li>
+          <li>The same bitrate looks worse at a bigger size or a higher frame rate. When the budget is tight, a smaller size looks better than blocky full HD.</li>
+        </ul>
+        <h2>Limits used · checked 17 Dec 2026</h2>
+        <ul class="src">
+          <li>Gmail 25 MB: <a href="https://support.google.com/mail/answer/6584" target="_blank" rel="noopener">Google</a></li>
+          <li>Outlook.com 20 MB, Exchange default 10 MB: <a href="https://support.microsoft.com/kb/2222370" target="_blank" rel="noopener">Microsoft</a></li>
+          <li>Discord 20 MB free, 50 MB Nitro Basic: <a href="https://support.discord.com/hc/en-us/articles/25444343291031" target="_blank" rel="noopener">Discord</a></li>
+          <li>X 512 MB, 2:20 on free accounts: <a href="https://help.x.com/en/using-x/x-videos" target="_blank" rel="noopener">X</a></li>
+          <li>LinkedIn 5 GB, 3 s to 15 min: LinkedIn Help, "Video sharing troubleshooting"</li>
+          <li>Telegram 2 GB: <a href="https://telegram.org/blog/700-million-and-premium" target="_blank" rel="noopener">Telegram</a></li>
+          <li>WhatsApp 100 MB as video (desktop/web), 2 GB as document: reported Oct 2026</li>
+          <li>Upload bitrates: <a href="https://support.google.com/youtube/answer/1722171" target="_blank" rel="noopener">YouTube</a></li>
+          <li>Field names: <a href="https://helpx.adobe.com/media-encoder/desktop/encoding-and-exporting/export-settings-reference.html" target="_blank" rel="noopener">Adobe Media Encoder</a></li>
+        </ul>
+      </div>
+    </details>
+  </div>
+</main>
+
+<footer>
+  <div class="container inner">
+    <span>© 2026 Panos Lambrakis</span>
+    <span class="center">Made in Athens · no cookies, just a visit counter</span>
+    <span class="right"><a href="../../privacy/">Privacy</a> · <a href="../">← Tools</a></span>
+  </div>
+</footer>
+
+<script src="calc.js"></script>
+<script src="app.js"></script>
+<script>
+  function tick() {
+    const p = new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Athens', hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false }).formatToParts(new Date());
+    const g = (t) => p.find((x) => x.type === t).value;
+    const el = document.getElementById('clock');
+    if (el) el.textContent = `${g('hour')}:${g('minute')}:${g('second')}`;
+  }
+  tick(); setInterval(tick, 1000);
+  const menuBtn = document.getElementById('mobile-menu-btn');
+  const menu = document.getElementById('mobile-menu');
+  menuBtn.addEventListener('click', () => {
+    const open = menu.style.display === 'flex';
+    menu.style.display = open ? 'none' : 'flex';
+    menuBtn.textContent = open ? 'Menu' : 'Close';
+  });
+</script>
+<!-- Visit counter: GoatCounter, no cookies, no personal data -->
+<script data-goatcounter="https://panlamb.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>

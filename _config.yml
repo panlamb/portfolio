@@ -16,3 +16,4 @@ exclude:
   - src
   - screenshots
   - my_materials/README.md
+  - tests
