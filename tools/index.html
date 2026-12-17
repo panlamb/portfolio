@@ -62,8 +62,10 @@
   .updates .done { font-family: var(--mono); font-size: 13px; color: var(--accent); }
   .updates .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
   @media (max-width: 720px) { .updates { padding: 20px 18px; } }
-  .webtool { display: flex; gap: 18px 28px; align-items: center; justify-content: space-between; flex-wrap: wrap;
+  .webtool { display: grid; grid-template-columns: 220px minmax(0, 1fr) auto; gap: 18px 28px; align-items: center;
              border: 1px solid var(--border); background: var(--surface); padding: 20px 24px; margin: 0 0 28px; max-width: 100ch; }
+  .webtool .vid { width: 220px; aspect-ratio: 1 / 1; background: var(--bg); border: 1px solid var(--border); display: block; }
+  @media (max-width: 720px) { .webtool { grid-template-columns: 1fr; } .webtool .vid { width: 100%; } .webtool .btn { justify-self: start; } }
   .webtool h3 { margin: 0; font-family: var(--display); font-weight: var(--display-weight); font-size: clamp(20px, 2vw, 26px); letter-spacing: var(--display-tighten); color: var(--paper); }
   .webtool .app { font-family: var(--mono); font-size: 12px; color: var(--muted); margin-left: 10px; text-transform: uppercase; letter-spacing: .08em; }
   .webtool p { margin: 6px 0 0; color: var(--paper); opacity: .82; max-width: 62ch; line-height: 1.5; }
@@ -127,6 +129,9 @@
     </p>
 
     <div class="webtool" id="video-size">
+      <video class="vid" src="videos/video-size.mp4" poster="videos/video-size.jpg"
+             autoplay muted loop playsinline controls preload="metadata"
+             aria-label="Video size calculator in 15 seconds: a guessed bitrate is too big, the calculator's bitrate fits first try"></video>
       <div>
         <h3>Video size calculator<span class="app">Web tool · new</span></h3>
         <p>Need a video under 25 MB for email, or 20 MB for Discord? Get the exact Media Encoder and After Effects settings that fit, with the least quality loss.</p>
