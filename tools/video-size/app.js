@@ -88,7 +88,6 @@
 
   function render() {
     var o = read();
-    $('vs-target-wrap').hidden = o.platform !== 'custom';
     $('vs-custom-size').hidden = $('vs-size-preset').value !== '';
     var r = C.calculate(o);
     if (!r.ok) {
@@ -153,6 +152,18 @@
     counted = true;
     window.goatcounter.count({ path: 'video-size-calc', title: 'Video size calculator: used', event: true });
   }
+
+  // Target size: a platform fills it in; typing your own number switches to "My own size".
+  $('vs-platform').addEventListener('change', function () {
+    var p = C.PLATFORMS[this.value], t = $('vs-target');
+    if (p.custom) { t.focus(); return; }
+    t.value = p.limitMB === null ? '' : String(p.limitMB);
+    t.placeholder = p.limitMB === null ? 'no limit' : 'e.g. 25';
+  });
+  $('vs-target').addEventListener('input', function () {
+    var sel = $('vs-platform'), p = C.PLATFORMS[sel.value];
+    if (!p.custom && String(p.limitMB) !== this.value.trim()) { sel.value = 'custom'; this.placeholder = 'e.g. 25'; }
+  });
 
   // Size presets.
   $('vs-size-preset').addEventListener('change', function () {

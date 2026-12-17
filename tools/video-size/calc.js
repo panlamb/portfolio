@@ -8,7 +8,7 @@
 
   // Destinations. limitMB = null means "no size crunch": quality mode.
   var PLATFORMS = {
-    custom:        { name: 'Custom size limit', limitMB: null, custom: true },
+    custom:        { name: 'My own size (type it)', limitMB: null, custom: true },
     gmail:         { name: 'Email: Gmail', limitMB: 25 },
     outlook:       { name: 'Email: Outlook.com', limitMB: 20 },
     exchange:      { name: 'Email: business server (Exchange default)', limitMB: 10 },

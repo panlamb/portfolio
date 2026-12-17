@@ -129,7 +129,7 @@
       <span></span>
       <p class="lede">
         <a class="back" href="../">← All tools</a><br>
-        Need a video under 25 MB, or 10, or 100? Fill in four fields and get the few settings to change
+        Need a video under 25 MB, or 10, or 100? Type the size, pick where it goes, and get the few settings to change
         in Media Encoder or After Effects. Runs in your browser; nothing is uploaded.
       </p>
     </div>
@@ -140,9 +140,9 @@
           <label class="f" for="vs-platform">Where it goes</label>
           <select id="vs-platform"></select>
         </div>
-        <div class="field" id="vs-target-wrap" hidden>
-          <label class="f" for="vs-target">Limit (MB)</label>
-          <input type="text" inputmode="decimal" id="vs-target" value="50" autocomplete="off">
+        <div class="field" id="vs-target-wrap">
+          <label class="f" for="vs-target">Target size (MB)</label>
+          <input type="text" inputmode="decimal" id="vs-target" value="25" autocomplete="off" placeholder="e.g. 25">
         </div>
         <div class="field">
           <label class="f" for="vs-duration">Duration</label>
@@ -191,7 +191,7 @@
             <label><input type="radio" name="audio" value="mono"><span>Mono</span></label>
             <label><input type="radio" name="audio" value="none"><span>None</span></label>
           </div>
-        </fieldset>
+        </div>
         <details class="more">
           <summary>More options</summary>
           <div class="more-grid">
